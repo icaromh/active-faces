@@ -1,0 +1,61 @@
+{
+  "configVersion": "v3",
+  "app": {
+    "appId": 1000001,
+    "appName": "Active 3 Starter",
+    "appType": "watchface",
+    "version": {
+      "code": 1,
+      "name": "1.0.0"
+    },
+    "icon": "icon.png",
+    "vender": "icaromh",
+    "description": "Minimal digital starter watchface for Amazfit Active 3 (466x466, Zepp OS 5.0 / API 4.2)"
+  },
+  "permissions": [],
+  "runtime": {
+    "apiVersion": {
+      "compatible": "4.0.0",
+      "target": "4.2.0",
+      "minVersion": "4.0.0"
+    }
+  },
+  "targets": {
+    "active3": {
+      "module": {
+        "watchface": {
+          "path": "watchface/index",
+          "main": 1,
+          "editable": 0,
+          "lockscreen": 1,
+          "hightCost": 0
+        }
+      },
+      "platforms": [
+        {
+          "name": "Active 3 Premium",
+          "deviceSource": 10944768
+        },
+        {
+          "name": "Active 3 Premium (Variant B)",
+          "deviceSource": 10944769
+        },
+        {
+          "name": "Active 3 Premium (Variant C)",
+          "deviceSource": 10944771
+        },
+        {
+          "name": "Active 3 Premium (Variant D)",
+          "deviceSource": 10948867
+        }
+      ],
+      "designWidth": 466
+    }
+  },
+  "i18n": {
+    "en-US": {
+      "appName": "Active 3 Starter"
+    }
+  },
+  "defaultLanguage": "en-US"
+}

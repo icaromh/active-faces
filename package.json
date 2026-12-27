@@ -1,0 +1,13 @@
+{
+  "name": "active-faces",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Custom watch faces for Amazfit Active 3 (Zepp OS 5.0 / API Level 4.2)",
+  "scripts": {
+    "zeus:version": "zeus --version",
+    "zeus:cache": "zeus cache update"
+  },
+  "devDependencies": {
+    "@zeppos/device-types": "^4.0.0"
+  }
+}
