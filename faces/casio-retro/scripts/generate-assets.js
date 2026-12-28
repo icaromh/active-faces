@@ -92,7 +92,7 @@ async function svgToPng(svg, filename) {
   await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toFile(outPath)
 }
 
-async function generateDigitSprites(prefix, w, h, color, includeColon = false, includeDash = false) {
+async function generateDigitSprites(prefix, w, h, color, includeColon = false, includeDash = false, includeDot = false) {
   for (let d = 0; d <= 9; d++) {
     const svg = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
       ${sevenSegGroup(String(d), 0, 0, w, h, color)}
@@ -112,6 +112,14 @@ async function generateDigitSprites(prefix, w, h, color, includeColon = false, i
       <rect x="1" y="${Math.round(h * 0.45)}" width="${dw - 2}" height="${Math.max(3, Math.round(h * 0.12))}" rx="1" fill="${color}"/>
     </svg>`
     await svgToPng(svg, `${prefix}_dash.png`)
+  }
+  if (includeDot) {
+    const dw = 7
+    const r = 2.4
+    const svg = `<svg width="${dw}" height="${h}" viewBox="0 0 ${dw} ${h}" xmlns="http://www.w3.org/2000/svg">
+      <rect x="${(dw / 2 - r).toFixed(1)}" y="${(h - r * 2 - 2).toFixed(1)}" width="${(r * 2).toFixed(1)}" height="${(r * 2).toFixed(1)}" rx="1" fill="${color}"/>
+    </svg>`
+    await svgToPng(svg, `${prefix}_dot.png`)
   }
 }
 
@@ -222,34 +230,23 @@ function buildBackgroundSvg(includeDemoValues = false) {
     sevenSegGroup('8', 328, 286, 14, 22, ghostDark) +
     sevenSegGroup('8', 345, 286, 14, 22, ghostDark)
 
-  const ghostSteps =
-    sevenSegGroup('8', 230, 368, 20, 34, ghostWhite) +
-    sevenSegGroup('8', 253, 368, 20, 34, ghostWhite) +
-    sevenSegGroup('8', 276, 368, 20, 34, ghostWhite) +
-    sevenSegGroup('8', 299, 368, 20, 34, ghostWhite) +
-    sevenSegGroup('8', 322, 368, 20, 34, ghostWhite)
+  const ghostDist =
+    sevenSegGroup('8', 121, 368, 20, 34, ghostWhite) +
+    sevenSegGroup('8', 142, 368, 20, 34, ghostWhite) +
+    `<rect x="164.1" y="395.2" width="4.8" height="4.8" rx="1" fill="${ghostWhite}"/>` +
+    sevenSegGroup('8', 171, 368, 20, 34, ghostWhite) +
+    sevenSegGroup('8', 192, 368, 20, 34, ghostWhite)
 
-  // Dimmed Goal Gauge blocks (5 columns x 2 rows)
-  const dimGoalCols = ['#3A1414', '#3E270B', '#3E350B', '#0E2E19', '#0F2242']
-  let dimGoalBlocks = ''
-  for (let i = 0; i < 5; i++) {
-    const gx = 118 + i * 19
-    dimGoalBlocks += `<rect x="${gx}" y="382" width="15" height="8" rx="1.5" fill="${dimGoalCols[i]}"/>`
-    dimGoalBlocks += `<rect x="${gx}" y="393" width="15" height="8" rx="1.5" fill="${dimGoalCols[i]}"/>`
-  }
+  const ghostSteps =
+    sevenSegGroup('8', 237, 368, 20, 34, ghostWhite) +
+    sevenSegGroup('8', 259, 368, 20, 34, ghostWhite) +
+    sevenSegGroup('8', 281, 368, 20, 34, ghostWhite) +
+    sevenSegGroup('8', 303, 368, 20, 34, ghostWhite) +
+    sevenSegGroup('8', 325, 368, 20, 34, ghostWhite)
 
   // Optional demo values for icon.png preview
   let demoLayer = ''
   if (includeDemoValues) {
-    const litGoalCols = ['#E03E36', '#F59E0B', '#FACC15', '#22C55E', '#2563EB']
-    let litGoal = ''
-    for (let i = 0; i < 4; i++) {
-      const gx = 118 + i * 19
-      litGoal += `<rect x="${gx}" y="382" width="15" height="8" rx="1.5" fill="${litGoalCols[i]}"/>`
-      litGoal += `<rect x="${gx}" y="393" width="15" height="8" rx="1.5" fill="${litGoalCols[i]}"/>`
-    }
-    litGoal += `<rect x="194" y="393" width="15" height="8" rx="1.5" fill="${litGoalCols[4]}"/>`
-
     let demoBat = ''
     for (let i = 0; i < 9; i++) {
       const bx = 117 + i * 11
@@ -301,13 +298,16 @@ function buildBackgroundSvg(includeDemoValues = false) {
       ${sevenSegGroup('6', 328, 286, 14, 22, '#141614')}
       ${sevenSegGroup('3', 345, 286, 14, 22, '#141614')}
       <!-- Demo Bottom Activity -->
-      <text x="164" y="363" fill="#ECEFF4" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="17" text-anchor="middle">12.56KM</text>
-      ${litGoal}
-      ${sevenSegGroup('0', 230, 368, 20, 34, '#ECEFF4')}
-      ${sevenSegGroup('5', 253, 368, 20, 34, '#ECEFF4')}
-      ${sevenSegGroup('6', 276, 368, 20, 34, '#ECEFF4')}
-      ${sevenSegGroup('8', 299, 368, 20, 34, '#ECEFF4')}
-      ${sevenSegGroup('9', 322, 368, 20, 34, '#ECEFF4')}
+      ${sevenSegGroup('1', 121, 368, 20, 34, '#ECEFF4')}
+      ${sevenSegGroup('2', 142, 368, 20, 34, '#ECEFF4')}
+      <rect x="164.1" y="395.2" width="4.8" height="4.8" rx="1" fill="#ECEFF4"/>
+      ${sevenSegGroup('5', 171, 368, 20, 34, '#ECEFF4')}
+      ${sevenSegGroup('6', 192, 368, 20, 34, '#ECEFF4')}
+      ${sevenSegGroup('0', 237, 368, 20, 34, '#ECEFF4')}
+      ${sevenSegGroup('5', 259, 368, 20, 34, '#ECEFF4')}
+      ${sevenSegGroup('6', 281, 368, 20, 34, '#ECEFF4')}
+      ${sevenSegGroup('8', 303, 368, 20, 34, '#ECEFF4')}
+      ${sevenSegGroup('9', 325, 368, 20, 34, '#ECEFF4')}
     `
   }
 
@@ -414,10 +414,10 @@ function buildBackgroundSvg(includeDemoValues = false) {
       <path d="M 98,370 L 98,362 L 106,362" fill="none" stroke="#666E78" stroke-width="1.5"/>
       <path d="M 368,370 L 368,362 L 360,362" fill="none" stroke="#666E78" stroke-width="1.5"/>
 
-      <text x="164" y="376" fill="#38BDF8" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="10" text-anchor="middle">GOAL GAUGE</text>
-      ${dimGoalBlocks}
+      <text x="167" y="361" fill="#D4A653" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="11.5" letter-spacing="0.5" text-anchor="middle">DISTANCE KM</text>
+      ${ghostDist}
 
-      <text x="286" y="361" fill="#D4A653" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12" letter-spacing="0.5" text-anchor="middle">STEPCOUNT</text>
+      <text x="291" y="361" fill="#D4A653" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="11.5" letter-spacing="0.5" text-anchor="middle">STEPCOUNT</text>
       ${ghostSteps}
 
       <rect x="136" y="410" width="194" height="4" rx="2" fill="#C83232"/>
@@ -455,8 +455,8 @@ async function main() {
   await generateDigitSprites('seg_med', 18, 30, '#141614', false, true)
   // Small LCD digits for calories (14x22, dark LCD ink)
   await generateDigitSprites('seg_cal', 14, 22, '#141614', false, false)
-  // White digits for HR & Stepcount (20x34, crisp white)
-  await generateDigitSprites('seg_w', 20, 34, '#ECEFF4', false, false)
+  // White digits for HR, Distance & Stepcount (20x34, crisp white, with decimal dot)
+  await generateDigitSprites('seg_w', 20, 34, '#ECEFF4', false, false, true)
   // AOD dim olive-sage digits (34x56, low-power AMOLED safe)
   await generateDigitSprites('seg_aod', 34, 56, '#8FA88B', true, false)
 

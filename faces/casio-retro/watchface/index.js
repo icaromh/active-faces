@@ -8,9 +8,6 @@ const SCREEN_SIZE = 466
 const WEEKDAYS_FULL = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN']
 const WEEKDAYS_SHORT = ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU']
 
-const GOAL_COLORS_LIT = [0xe03e36, 0xf59e0b, 0xfacc15, 0x22c55e, 0x2563eb]
-const GOAL_COLORS_DIM = [0x3a1414, 0x3e270b, 0x3e350b, 0x0e2e19, 0x0f2242]
-
 const HR_COLOR_DIM = [0x102542, 0x0f2d1b, 0x3d1212]
 const HR_COLOR_LIT = [0x2563eb, 0x16a34a, 0xdc2626]
 
@@ -263,47 +260,19 @@ function buildNormalFace(time) {
   const calDigits = createDigitRow(4, 294, 286, 14, 22, 17, 'seg_cal')
 
   // =========================================================================
-  // BOTTOM ZONE: ACTIVITY (Distance + Goal Gauge + 5-digit Stepcount)
+  // BOTTOM ZONE: ACTIVITY (7-seg Distance KM + 5-digit 7-seg Stepcount)
   // =========================================================================
-  const distWidget = createWidget(widget.TEXT, {
-    x: 106,
-    y: 344,
-    w: 116,
-    h: 24,
-    color: 0xeceff4,
-    text_size: 18,
-    align_h: align.CENTER_H,
-    align_v: align.CENTER_V,
-    text: '0.00KM'
+  const distIntDigits = createDigitRow(2, 121, 368, 20, 34, 21, 'seg_w')
+  createWidget(widget.IMG, {
+    x: 163,
+    y: 368,
+    w: 7,
+    h: 34,
+    src: 'seg_w_dot.png'
   })
+  const distDecDigits = createDigitRow(2, 171, 368, 20, 34, 21, 'seg_w')
 
-  const goalBlocksBottom = []
-  const goalBlocksTop = []
-  for (let i = 0; i < 5; i++) {
-    const gx = 118 + i * 19
-    goalBlocksTop.push(
-      createWidget(widget.FILL_RECT, {
-        x: gx,
-        y: 382,
-        w: 15,
-        h: 8,
-        radius: 2,
-        color: GOAL_COLORS_DIM[i]
-      })
-    )
-    goalBlocksBottom.push(
-      createWidget(widget.FILL_RECT, {
-        x: gx,
-        y: 393,
-        w: 15,
-        h: 8,
-        radius: 2,
-        color: GOAL_COLORS_DIM[i]
-      })
-    )
-  }
-
-  const stepDigits = createDigitRow(5, 230, 368, 20, 34, 23, 'seg_w')
+  const stepDigits = createDigitRow(5, 237, 368, 20, 34, 22, 'seg_w')
 
   // =========================================================================
   // UPDATE FUNCTIONS
@@ -357,23 +326,13 @@ function buildNormalFace(time) {
 
   const updateActivity = () => {
     const steps = step.getCurrent() || 0
-    const target = step.getTarget() || 8000
     setDigitRow(stepDigits, padZero(steps, 5), 'seg_w', false)
 
-    const ratio = Math.max(0, Math.min(1, steps / target))
-    const level = Math.round(ratio * 10)
-    for (let i = 0; i < 5; i++) {
-      const bottomLit = level >= i * 2 + 1
-      const topLit = level >= i * 2 + 2
-      goalBlocksBottom[i].setProperty(
-        prop.COLOR,
-        bottomLit ? GOAL_COLORS_LIT[i] : GOAL_COLORS_DIM[i]
-      )
-      goalBlocksTop[i].setProperty(prop.COLOR, topLit ? GOAL_COLORS_LIT[i] : GOAL_COLORS_DIM[i])
-    }
-
-    const distMeters = distance.getCurrent() || 0
-    distWidget.setProperty(prop.TEXT, `${(distMeters / 1000).toFixed(2)}KM`)
+    const distMeters = Math.max(0, distance.getCurrent() || 0)
+    const distKm = Math.min(99.99, distMeters / 1000)
+    const [intPart, decPart] = distKm.toFixed(2).split('.')
+    setDigitRow(distIntDigits, padZero(Number(intPart), 2), 'seg_w', false)
+    setDigitRow(distDecDigits, padZero(Number(decPart), 2), 'seg_w', false)
 
     const cals = calorie.getCurrent() || 0
     setDigitRow(calDigits, padZero(cals, 4), 'seg_cal', true)
