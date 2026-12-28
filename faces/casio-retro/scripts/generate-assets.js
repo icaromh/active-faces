@@ -270,11 +270,11 @@ function buildBackgroundSvg(includeDemoValues = false) {
         <path d="M12,25 L27,25 C30,25 32,23 32,20.5 C32,18.2 30.2,16.4 28,16.2 C27.4,12.8 24.5,10.5 21,10.5 C17.8,10.5 15.1,12.7 14.3,15.6 C11.6,15.9 9.5,18.1 9.5,20.8 C9.5,23.2 10.6,25 12,25 Z" fill="#B9B8A3" stroke="#141614" stroke-width="2" stroke-linejoin="round"/>
       </g>
       <text x="203" y="187" fill="#141614" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="34" text-anchor="middle">MON</text>
-      ${sevenSegGroup('0', 272, 161, 18, 30, '#141614')}
+      ${sevenSegGroup('2', 272, 161, 18, 30, '#141614')}
       ${sevenSegGroup('8', 292, 161, 18, 30, '#141614')}
       <rect x="313" y="174" width="8" height="3.5" rx="1" fill="#141614"/>
-      ${sevenSegGroup('2', 324, 161, 18, 30, '#141614')}
-      ${sevenSegGroup('6', 344, 161, 18, 30, '#141614')}
+      ${sevenSegGroup('1', 324, 161, 18, 30, '#141614')}
+      ${sevenSegGroup('2', 344, 161, 18, 30, '#141614')}
       <text x="93" y="220" fill="#141614" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="22">25°</text>
       <text x="93" y="246" fill="#141614" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="18">24H</text>
       <text x="93" y="272" fill="#141614" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="19">90%</text>
@@ -341,11 +341,34 @@ function buildBackgroundSvg(includeDemoValues = false) {
       <path d="M 98,96 L 98,104 L 106,104" fill="none" stroke="#666E78" stroke-width="1.5"/>
       <path d="M 368,96 L 368,104 L 360,104" fill="none" stroke="#666E78" stroke-width="1.5"/>
 
-      <!-- Left Heart Badge -->
-      <rect x="112" y="63" width="34" height="34" rx="9" fill="#232830" stroke="#363D47" stroke-width="1.5"/>
-      <circle cx="129" cy="80" r="10.5" fill="#3B82F6"/>
-      <path d="M129,85.2 C129,85.2 123,81.5 123,78.1 C123,76.3 124.4,75 126,75 C127.3,75 128.4,75.8 129,76.9 C129.6,75.8 130.7,75 132,75 C133.6,75 135,76.3 135,78.1 C135,81.5 129,85.2 129,85.2 Z" fill="#FFFFFF"/>
-      <text x="129" y="115" fill="#D4A653" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12" text-anchor="middle">STS</text>
+      <!-- Left Cat Badge: Siamese Cat miniature -->
+      <g transform="translate(110, 61)">
+        <rect x="0" y="0" width="38" height="38" rx="10" fill="#1C222B" stroke="#D9A83C" stroke-width="1.5"/>
+        <!-- Ears (dark chocolate seal-point) -->
+        <polygon points="7,17 9,5 17,12" fill="#4A3327"/>
+        <polygon points="9.5,14 10.5,8 14.5,12" fill="#7D5A4B"/>
+        <polygon points="31,17 29,5 21,12" fill="#4A3327"/>
+        <polygon points="28.5,14 27.5,8 23.5,12" fill="#7D5A4B"/>
+        <!-- Head (warm Siamese cream) -->
+        <ellipse cx="19" cy="22" rx="12" ry="10.5" fill="#F2E4CC"/>
+        <!-- Seal-point dark face mask -->
+        <ellipse cx="19" cy="23.5" rx="7.8" ry="6.2" fill="#4A3327"/>
+        <!-- Bright blue Siamese eyes -->
+        <ellipse cx="14.5" cy="20.5" rx="2.3" ry="2.5" fill="#38BDF8"/>
+        <circle cx="14.5" cy="20.5" r="1.2" fill="#0B192C"/>
+        <circle cx="15.2" cy="19.7" r="0.6" fill="#FFFFFF"/>
+        <ellipse cx="23.5" cy="20.5" rx="2.3" ry="2.5" fill="#38BDF8"/>
+        <circle cx="23.5" cy="20.5" r="1.2" fill="#0B192C"/>
+        <circle cx="24.2" cy="19.7" r="0.6" fill="#FFFFFF"/>
+        <!-- Nose & mouth -->
+        <polygon points="17.6,23.5 20.4,23.5 19,25.2" fill="#2A1B14"/>
+        <path d="M16.8,26.6 Q19,28 21.2,26.6" fill="none" stroke="#8C6D5C" stroke-width="1" stroke-linecap="round"/>
+        <!-- Whiskers -->
+        <line x1="6" y1="22.5" x2="11" y2="23.5" stroke="#D8C7AE" stroke-width="0.8" stroke-linecap="round"/>
+        <line x1="6" y1="25.5" x2="11" y2="25.2" stroke="#D8C7AE" stroke-width="0.8" stroke-linecap="round"/>
+        <line x1="32" y1="22.5" x2="27" y2="23.5" stroke="#D8C7AE" stroke-width="0.8" stroke-linecap="round"/>
+        <line x1="32" y1="25.5" x2="27" y2="25.2" stroke="#D8C7AE" stroke-width="0.8" stroke-linecap="round"/>
+      </g>
 
       <!-- HR GAUGE (dimmed background segments) -->
       <text x="186" y="75" fill="#C9A256" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="10" text-anchor="middle">HR GAUGE</text>
@@ -360,10 +383,39 @@ function buildBackgroundSvg(includeDemoValues = false) {
       ${ghostHr}
       <text x="261" y="115" fill="#D4A653" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12" letter-spacing="0.5" text-anchor="middle">HEARTRATE</text>
 
-      <!-- Right Moon Badge -->
-      <rect x="310" y="63" width="34" height="34" rx="9" fill="#232830" stroke="#363D47" stroke-width="1.5"/>
-      <circle cx="327" cy="80" r="10.5" fill="#22C55E"/>
-      <path d="M330.5,84.5 C327,85.2 323.5,82.8 323,79.2 C322.6,76.3 324.4,73.7 327.1,73 C325.7,74.8 325.6,77.3 326.9,79.2 C328.2,81.1 330.6,81.9 332.6,81.2 C332.2,82.7 331.4,83.9 330.5,84.5 Z" fill="#FFFFFF"/>
+      <!-- Right Cat Badge: Mixed-breed (Vira-lata) Cat miniature -->
+      <g transform="translate(308, 61)">
+        <rect x="0" y="0" width="38" height="38" rx="10" fill="#1C222B" stroke="#D9A83C" stroke-width="1.5"/>
+        <!-- Ears (caramel tabby + dark patch) -->
+        <polygon points="7,17 9,5 17,12" fill="#D9822B"/>
+        <polygon points="9.5,14 10.5,8 14.5,12" fill="#F4A7B9"/>
+        <polygon points="31,17 29,5 21,12" fill="#6E472B"/>
+        <polygon points="28.5,14 27.5,8 23.5,12" fill="#F4A7B9"/>
+        <!-- Head (caramel coat with cute mixed-breed patches) -->
+        <ellipse cx="19" cy="22" rx="12" ry="10.5" fill="#E3923B"/>
+        <!-- Forehead dark patch & tabby stripes -->
+        <path d="M19,11.6 C24.5,11.8 29,14.8 30.5,19.5 C26.5,19.5 23.5,18 21,15.5 Z" fill="#6E472B"/>
+        <line x1="16.5" y1="12.5" x2="17" y2="16" stroke="#9A4D12" stroke-width="1.3" stroke-linecap="round"/>
+        <line x1="19" y1="12" x2="19" y2="16.2" stroke="#9A4D12" stroke-width="1.3" stroke-linecap="round"/>
+        <line x1="21.5" y1="12.5" x2="21" y2="16" stroke="#9A4D12" stroke-width="1.3" stroke-linecap="round"/>
+        <!-- White muzzle / chin patch -->
+        <ellipse cx="19" cy="26.5" rx="7.2" ry="5" fill="#FAF6EE"/>
+        <!-- Warm green/amber eyes -->
+        <ellipse cx="14.5" cy="20.5" rx="2.3" ry="2.5" fill="#4ADE80"/>
+        <circle cx="14.5" cy="20.5" r="1.2" fill="#142014"/>
+        <circle cx="15.2" cy="19.7" r="0.6" fill="#FFFFFF"/>
+        <ellipse cx="23.5" cy="20.5" rx="2.3" ry="2.5" fill="#4ADE80"/>
+        <circle cx="23.5" cy="20.5" r="1.2" fill="#142014"/>
+        <circle cx="24.2" cy="19.7" r="0.6" fill="#FFFFFF"/>
+        <!-- Pink nose & happy smile -->
+        <polygon points="17.6,23.6 20.4,23.6 19,25.2" fill="#F472B6"/>
+        <path d="M16.4,26.6 Q17.7,27.8 19,26.5 Q20.3,27.8 21.6,26.6" fill="none" stroke="#6E472B" stroke-width="1" stroke-linecap="round"/>
+        <!-- Whiskers -->
+        <line x1="6" y1="23" x2="11" y2="24" stroke="#F5EBDC" stroke-width="0.8" stroke-linecap="round"/>
+        <line x1="6" y1="26" x2="11" y2="25.7" stroke="#F5EBDC" stroke-width="0.8" stroke-linecap="round"/>
+        <line x1="32" y1="23" x2="27" y2="24" stroke="#F5EBDC" stroke-width="0.8" stroke-linecap="round"/>
+        <line x1="32" y1="26" x2="27" y2="25.7" stroke="#F5EBDC" stroke-width="0.8" stroke-linecap="round"/>
+      </g>
 
       <!-- CENTER CASIO GREEN/GOLD BEZEL -->
       <path d="${casioBezelPath}" fill="url(#greenBezel)" stroke="#D9A83C" stroke-width="3.5" stroke-linejoin="round"/>

@@ -105,7 +105,7 @@ function buildAodFace(time) {
 
     setDigitRow(aodHourDigits, hStr, 'seg_aod')
     setDigitRow(aodMinDigits, mStr, 'seg_aod')
-    aodDateWidget.setProperty(prop.TEXT, `${wdName} ${monthStr}-${dayStr}`)
+    aodDateWidget.setProperty(prop.TEXT, `${wdName} ${dayStr}-${monthStr}`)
   }
 
   updateAod()
@@ -173,7 +173,7 @@ function buildNormalFace(time) {
     text: 'MON'
   })
 
-  const monthDigits = createDigitRow(2, 272, 161, 18, 30, 20, 'seg_med')
+  const dayDigits = createDigitRow(2, 272, 161, 18, 30, 20, 'seg_med')
   createWidget(widget.IMG, {
     x: 312,
     y: 161,
@@ -181,7 +181,7 @@ function buildNormalFace(time) {
     h: 30,
     src: 'seg_med_dash.png'
   })
-  const dayDigits = createDigitRow(2, 324, 161, 18, 30, 20, 'seg_med')
+  const monthDigits = createDigitRow(2, 324, 161, 18, 30, 20, 'seg_med')
 
   const tempWidget = createWidget(widget.TEXT, {
     x: 91,
@@ -287,8 +287,8 @@ function buildNormalFace(time) {
     setDigitRow(secDigits, padZero(s, 2), 'seg_med')
     ampmWidget.setProperty(prop.TEXT, '24H')
 
-    setDigitRow(monthDigits, padZero(time.getMonth(), 2), 'seg_med')
     setDigitRow(dayDigits, padZero(time.getDate(), 2), 'seg_med')
+    setDigitRow(monthDigits, padZero(time.getMonth(), 2), 'seg_med')
 
     const wdIdx = getWeekdayIndex(time)
     weekdayMainWidget.setProperty(prop.TEXT, WEEKDAYS_FULL[wdIdx])
