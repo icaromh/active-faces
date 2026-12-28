@@ -27,13 +27,11 @@ Read this file before creating or modifying any watch face.
 
 1. **Entry Point:** Always wrap the watch face in `WatchFace({ build() { ... } })` inside `watchface/index.js`, and keep `app.js` with `App({ globalData: {}, onCreate() {}, onDestroy() {} })`.
 2. **Use `@zos/*` APIs (v3+):**
-   - UI: `import { createWidget, widget, align, prop, show_level } from '@zos/ui'`
-   - Sensors: `import { Time, Battery, Step, HeartRate, Calorie, Distance, Weather, WorldClock } from '@zos/sensor'`
+   - App Scene: `import { getScene, SCENE_AOD, SCENE_WATCHFACE } from '@zos/app'`
+   - UI: `import { createWidget, widget, align, prop } from '@zos/ui'` *(Note: `show_level` is NOT exported from `@zos/ui` — never import `show_level` from `@zos/ui`!)*
+   - Sensors: `import { Time, Battery, Step, HeartRate, Calorie, Distance, Weather } from '@zos/sensor'` (declare required `data:user.hd.*` permissions in `app.json`).
 3. **Always Support AOD (Always-On Display):**
-   - Explicitly set `show_level` on widgets:
-     - `show_level.ONLY_NORMAL` — active screen only (rings, seconds, complex stats, bright graphics)
-     - `show_level.ONLY_AOD` — ambient/rest screen only (minimal, low-pixel-lit time display)
-     - `show_level.ONLY_NORMAL | show_level.ONLY_AOD` — shared widgets (e.g. black background, core time)
+   - Branch on `getScene() === SCENE_AOD` inside `WatchFace({ build() { ... } })` to render a minimal, low-pixel-lit AOD scene separately from the normal watchface scene.
    - Keep AOD pixel coverage low (< 10–15% lit pixels) and avoid pure white large fills to prevent AMOLED burn-in and preserve battery.
    - Do **not** run high-frequency timers or second-hand updates in AOD mode.
 4. **Lifecycle & Refresh:**
