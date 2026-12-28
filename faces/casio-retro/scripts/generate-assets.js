@@ -10,7 +10,20 @@ const path = require('path')
 const sharp = require('sharp')
 
 const OUT_DIR = path.resolve(__dirname, '../assets/active3')
+const SRC_DIR = path.resolve(__dirname, '../assets-src')
 fs.mkdirSync(OUT_DIR, { recursive: true })
+
+async function loadCatPhotoDataUri(filename, size = 36) {
+  const filePath = path.join(SRC_DIR, filename)
+  if (!fs.existsSync(filePath)) return null
+  const buf = await sharp(filePath)
+    .resize(size, size, { fit: 'cover', position: 'centre' })
+    .modulate({ brightness: 1.12, saturation: 1.08 })
+    .sharpen()
+    .png()
+    .toBuffer()
+  return `data:image/png;base64,${buf.toString('base64')}`
+}
 
 // 7-segment bitmask for digits 0-9: [a, b, c, d, e, f, g]
 //   -a-
@@ -179,7 +192,7 @@ async function generateWeatherSprites() {
   }
 }
 
-function buildBackgroundSvg(includeDemoValues = false) {
+function buildBackgroundSvg(includeDemoValues = false, catPhotos = {}) {
   const S = 466
   const C = 233
 
@@ -341,8 +354,16 @@ function buildBackgroundSvg(includeDemoValues = false) {
       <path d="M 98,96 L 98,104 L 106,104" fill="none" stroke="#666E78" stroke-width="1.5"/>
       <path d="M 368,96 L 368,104 L 360,104" fill="none" stroke="#666E78" stroke-width="1.5"/>
 
-      <!-- Left Cat Badge: Siamese Cat miniature -->
-      <g transform="translate(110, 61)">
+      <!-- Left Cat Badge: Siamese Cat (photo if provided, else vector miniature) -->
+      ${
+        catPhotos.siames
+          ? `<g transform="translate(110, 61)">
+        <defs><clipPath id="siamesClip"><rect x="1.5" y="1.5" width="35" height="35" rx="8.5"/></clipPath></defs>
+        <rect x="0" y="0" width="38" height="38" rx="10" fill="#1C222B"/>
+        <image href="${catPhotos.siames}" x="1.5" y="1.5" width="35" height="35" clip-path="url(#siamesClip)" preserveAspectRatio="xMidYMid slice"/>
+        <rect x="0.75" y="0.75" width="36.5" height="36.5" rx="9.5" fill="none" stroke="#D9A83C" stroke-width="1.5"/>
+      </g>`
+          : `<g transform="translate(110, 61)">
         <rect x="0" y="0" width="38" height="38" rx="10" fill="#1C222B" stroke="#D9A83C" stroke-width="1.5"/>
         <!-- Ears (dark chocolate seal-point) -->
         <polygon points="7,17 9,5 17,12" fill="#4A3327"/>
@@ -368,7 +389,8 @@ function buildBackgroundSvg(includeDemoValues = false) {
         <line x1="6" y1="25.5" x2="11" y2="25.2" stroke="#D8C7AE" stroke-width="0.8" stroke-linecap="round"/>
         <line x1="32" y1="22.5" x2="27" y2="23.5" stroke="#D8C7AE" stroke-width="0.8" stroke-linecap="round"/>
         <line x1="32" y1="25.5" x2="27" y2="25.2" stroke="#D8C7AE" stroke-width="0.8" stroke-linecap="round"/>
-      </g>
+      </g>`
+      }
 
       <!-- HR GAUGE (dimmed background segments) -->
       <text x="186" y="75" fill="#C9A256" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="10" text-anchor="middle">HR GAUGE</text>
@@ -383,39 +405,20 @@ function buildBackgroundSvg(includeDemoValues = false) {
       ${ghostHr}
       <text x="261" y="115" fill="#D4A653" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12" letter-spacing="0.5" text-anchor="middle">HEARTRATE</text>
 
-      <!-- Right Cat Badge: Mixed-breed (Vira-lata) Cat miniature -->
-      <g transform="translate(308, 61)">
+      <!-- Right Cat Badge: Mixed-breed (Vira-lata) Cat (real photo if provided) -->
+      ${
+        catPhotos.viralata
+          ? `<g transform="translate(308, 61)">
+        <defs><clipPath id="viralataClip"><rect x="1.5" y="1.5" width="35" height="35" rx="8.5"/></clipPath></defs>
+        <rect x="0" y="0" width="38" height="38" rx="10" fill="#1C222B"/>
+        <image href="${catPhotos.viralata}" x="1.5" y="1.5" width="35" height="35" clip-path="url(#viralataClip)" preserveAspectRatio="xMidYMid slice"/>
+        <rect x="0.75" y="0.75" width="36.5" height="36.5" rx="9.5" fill="none" stroke="#D9A83C" stroke-width="1.5"/>
+      </g>`
+          : `<g transform="translate(308, 61)">
         <rect x="0" y="0" width="38" height="38" rx="10" fill="#1C222B" stroke="#D9A83C" stroke-width="1.5"/>
-        <!-- Ears (caramel tabby + dark patch) -->
-        <polygon points="7,17 9,5 17,12" fill="#D9822B"/>
-        <polygon points="9.5,14 10.5,8 14.5,12" fill="#F4A7B9"/>
-        <polygon points="31,17 29,5 21,12" fill="#6E472B"/>
-        <polygon points="28.5,14 27.5,8 23.5,12" fill="#F4A7B9"/>
-        <!-- Head (caramel coat with cute mixed-breed patches) -->
         <ellipse cx="19" cy="22" rx="12" ry="10.5" fill="#E3923B"/>
-        <!-- Forehead dark patch & tabby stripes -->
-        <path d="M19,11.6 C24.5,11.8 29,14.8 30.5,19.5 C26.5,19.5 23.5,18 21,15.5 Z" fill="#6E472B"/>
-        <line x1="16.5" y1="12.5" x2="17" y2="16" stroke="#9A4D12" stroke-width="1.3" stroke-linecap="round"/>
-        <line x1="19" y1="12" x2="19" y2="16.2" stroke="#9A4D12" stroke-width="1.3" stroke-linecap="round"/>
-        <line x1="21.5" y1="12.5" x2="21" y2="16" stroke="#9A4D12" stroke-width="1.3" stroke-linecap="round"/>
-        <!-- White muzzle / chin patch -->
-        <ellipse cx="19" cy="26.5" rx="7.2" ry="5" fill="#FAF6EE"/>
-        <!-- Warm green/amber eyes -->
-        <ellipse cx="14.5" cy="20.5" rx="2.3" ry="2.5" fill="#4ADE80"/>
-        <circle cx="14.5" cy="20.5" r="1.2" fill="#142014"/>
-        <circle cx="15.2" cy="19.7" r="0.6" fill="#FFFFFF"/>
-        <ellipse cx="23.5" cy="20.5" rx="2.3" ry="2.5" fill="#4ADE80"/>
-        <circle cx="23.5" cy="20.5" r="1.2" fill="#142014"/>
-        <circle cx="24.2" cy="19.7" r="0.6" fill="#FFFFFF"/>
-        <!-- Pink nose & happy smile -->
-        <polygon points="17.6,23.6 20.4,23.6 19,25.2" fill="#F472B6"/>
-        <path d="M16.4,26.6 Q17.7,27.8 19,26.5 Q20.3,27.8 21.6,26.6" fill="none" stroke="#6E472B" stroke-width="1" stroke-linecap="round"/>
-        <!-- Whiskers -->
-        <line x1="6" y1="23" x2="11" y2="24" stroke="#F5EBDC" stroke-width="0.8" stroke-linecap="round"/>
-        <line x1="6" y1="26" x2="11" y2="25.7" stroke="#F5EBDC" stroke-width="0.8" stroke-linecap="round"/>
-        <line x1="32" y1="23" x2="27" y2="24" stroke="#F5EBDC" stroke-width="0.8" stroke-linecap="round"/>
-        <line x1="32" y1="26" x2="27" y2="25.7" stroke="#F5EBDC" stroke-width="0.8" stroke-linecap="round"/>
-      </g>
+      </g>`
+      }
 
       <!-- CENTER CASIO GREEN/GOLD BEZEL -->
       <path d="${casioBezelPath}" fill="url(#greenBezel)" stroke="#D9A83C" stroke-width="3.5" stroke-linejoin="round"/>
@@ -483,11 +486,16 @@ function buildBackgroundSvg(includeDemoValues = false) {
 async function main() {
   console.log('Generating Casio Retro assets in', OUT_DIR)
 
+  const catPhotos = {
+    siames: await loadCatPhotoDataUri('siames.png', 70),
+    viralata: await loadCatPhotoDataUri('viralata.png', 70),
+  }
+
   // 1. Main background (466x466)
-  await svgToPng(buildBackgroundSvg(false), 'bg.png')
+  await svgToPng(buildBackgroundSvg(false, catPhotos), 'bg.png')
 
   // 2. Preview icon (314x314) rendered from demo mockup
-  const demoBuf = await sharp(Buffer.from(buildBackgroundSvg(true)))
+  const demoBuf = await sharp(Buffer.from(buildBackgroundSvg(true, catPhotos)))
     .resize(314, 314)
     .png({ compressionLevel: 9 })
     .toBuffer()
@@ -496,7 +504,7 @@ async function main() {
   // 3. Also write a full-res 466x466 visual preview to scratch for inspection
   const scratchDir = '/Users/icaromh/.gemini/antigravity/brain/589b33c4-861b-4549-89a0-e07ee5aa98e8/scratch'
   fs.mkdirSync(scratchDir, { recursive: true })
-  await sharp(Buffer.from(buildBackgroundSvg(true)))
+  await sharp(Buffer.from(buildBackgroundSvg(true, catPhotos)))
     .png({ compressionLevel: 9 })
     .toFile(path.join(scratchDir, 'casio_retro_preview.png'))
 
