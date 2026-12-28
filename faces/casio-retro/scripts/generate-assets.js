@@ -175,34 +175,9 @@ function buildBackgroundSvg(includeDemoValues = false) {
   const S = 466
   const C = 233
 
-  // 12 radial bezel ticks
-  let ticks = ''
-  for (let i = 0; i < 12; i++) {
-    const deg = i * 30
-    const rad = ((deg - 90) * Math.PI) / 180
-    const r1 = 205
-    const r2 = 229
-    const x1 = C + r1 * Math.cos(rad)
-    const y1 = C + r1 * Math.sin(rad)
-    const x2 = C + r2 * Math.cos(rad)
-    const y2 = C + r2 * Math.sin(rad)
-    let color = '#3C424B'
-    let sw = 3.5
-    if (i === 2) {
-      color = '#DC2626' // 2 o'clock red accent
-      sw = 4.5
-    } else if (i === 4) {
-      color = '#25A8E0' // 4 o'clock cyan accent
-      sw = 4.5
-    }
-    ticks += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="${sw}" stroke-linecap="butt"/>`
-  }
-
-  // Subtle outer dial ring
-  const outerRings = `
-    <circle cx="${C}" cy="${C}" r="231" fill="#060709" stroke="#1E232A" stroke-width="2"/>
-    <circle cx="${C}" cy="${C}" r="204" fill="none" stroke="#1A1F26" stroke-width="1.5"/>
-  `
+  // No fake outer physical bezel rings/ticks — let the real Active 3 bezel frame the pure black AMOLED dial
+  const outerRings = ''
+  const ticks = ''
 
   // Casio curved green bezel with gold trim — wide enough so BATTERY & WEATHER sit cleanly inside the green wings
   const casioBezelPath = `
