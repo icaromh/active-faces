@@ -1,15 +1,16 @@
 import { getScene, SCENE_AOD } from '@zos/app'
 import { createWidget, widget, align, prop } from '@zos/ui'
-import { Time, Battery, Step, HeartRate, Distance, Weather } from '@zos/sensor'
+import { Time, Battery, Step, Distance } from '@zos/sensor'
 
 const SCREEN_SIZE = 466
 
 // Zepp OS Time.getDay(): 1 = Monday .. 7 = Sunday
-const WEEKDAYS_FULL = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN']
+const WEEKDAYS_FULL = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY']
 const WEEKDAYS_SHORT = ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU']
 
-const HR_COLOR_DIM = [0x102542, 0x0f2d1b, 0x3d1212]
-const HR_COLOR_LIT = [0x2563eb, 0x16a34a, 0xdc2626]
+// Battery Gauge colors: L (low <=20% red), N (mid 21-69% amber), H (high >=70% green)
+const BAT_COLOR_DIM = [0x3d1212, 0x3e2a0b, 0x0f2d1b]
+const BAT_COLOR_LIT = [0xdc2626, 0xf59e0b, 0x16a34a]
 
 function padZero(num, len) {
   let s = String(Math.max(0, Math.floor(num || 0)))
@@ -22,17 +23,6 @@ function getWeekdayIndex(time) {
   const d = time.getDay()
   if (d >= 1 && d <= 7) return d - 1
   return 0
-}
-
-function mapWeatherIcon(iconIndex) {
-  if (iconIndex === undefined || iconIndex === null) return 'w_partly.png'
-  if (iconIndex === 4) return 'w_sun.png'
-  if (iconIndex === 0) return 'w_cloud.png'
-  if (iconIndex === 5 || iconIndex === 6) return 'w_partly.png'
-  if (iconIndex === 11 || iconIndex === 12 || iconIndex === 13) return 'w_storm.png'
-  if (iconIndex >= 1 && iconIndex <= 3) return 'w_rain.png'
-  if (iconIndex >= 7 && iconIndex <= 10) return 'w_rain.png'
-  return 'w_partly.png'
 }
 
 function createDigitRow(count, startX, y, w, h, stepX, prefix) {
@@ -75,26 +65,27 @@ function buildAodFace(time) {
   })
 
   const aodDateWidget = createWidget(widget.TEXT, {
-    x: 80,
-    y: 132,
-    w: SCREEN_SIZE - 160,
+    x: 40,
+    y: 126,
+    w: SCREEN_SIZE - 80,
     h: 34,
     color: 0x6b7c68,
     text_size: 24,
     align_h: align.CENTER_H,
     align_v: align.CENTER_V,
-    text: 'MON 28-12'
+    text: 'MONDAY 28-12'
   })
 
-  const aodHourDigits = createDigitRow(2, 138, 188, 42, 80, 44, 'seg_aod')
+  // Centered 52x86 hero AOD clock: 117..349 (total 232px)
+  const aodHourDigits = createDigitRow(2, 117, 184, 52, 86, 55, 'seg_aod')
   createWidget(widget.IMG, {
-    x: 226,
-    y: 188,
-    w: 15,
-    h: 80,
+    x: 225,
+    y: 184,
+    w: 17,
+    h: 86,
     src: 'seg_aod_colon.png'
   })
-  const aodMinDigits = createDigitRow(2, 242, 188, 42, 80, 44, 'seg_aod')
+  const aodMinDigits = createDigitRow(2, 243, 184, 52, 86, 55, 'seg_aod')
 
   const updateAod = () => {
     const hStr = padZero(time.getHours(), 2)
@@ -115,14 +106,7 @@ function buildAodFace(time) {
 function buildNormalFace(time) {
   const battery = new Battery()
   const step = new Step()
-  const heartRate = new HeartRate()
   const distance = new Distance()
-  let weather = null
-  try {
-    weather = new Weather()
-  } catch (_) {
-    weather = null
-  }
 
   // Background
   createWidget(widget.IMG, {
@@ -134,42 +118,34 @@ function buildNormalFace(time) {
   })
 
   // =========================================================================
-  // TOP ZONE: VITALS (HR Gauge + 3-digit 7-seg Heart Rate)
+  // TOP ZONE: VITALS (Battery Gauge L/N/H + 3-digit 7-seg Battery %)
   // =========================================================================
-  const hrGaugeWidgets = [0, 1, 2].map((i) =>
+  const batGaugeWidgets = [0, 1, 2].map((i) =>
     createWidget(widget.FILL_RECT, {
       x: 158 + i * 20,
       y: 82,
       w: 16,
       h: 14,
       radius: 2,
-      color: HR_COLOR_DIM[i]
+      color: BAT_COLOR_DIM[i]
     })
   )
 
-  const hrDigits = createDigitRow(3, 228, 63, 20, 34, 23, 'seg_w')
+  const batDigits = createDigitRow(3, 228, 63, 20, 34, 23, 'seg_w')
 
   // =========================================================================
-  // CENTER LCD ZONE
+  // CENTER LCD ZONE (Clean Hero Time + Full Weekday + DD-MM)
   // =========================================================================
-  const weatherIconWidget = createWidget(widget.IMG, {
-    x: 98,
-    y: 160,
-    w: 36,
-    h: 32,
-    src: 'w_partly.png'
-  })
-
   const weekdayMainWidget = createWidget(widget.TEXT, {
-    x: 144,
+    x: 92,
     y: 154,
-    w: 118,
+    w: 168,
     h: 44,
     color: 0x141614,
-    text_size: 36,
+    text_size: 27,
     align_h: align.CENTER_H,
     align_v: align.CENTER_V,
-    text: 'MON'
+    text: 'MONDAY'
   })
 
   const dayDigits = createDigitRow(2, 272, 161, 18, 30, 20, 'seg_med')
@@ -182,47 +158,12 @@ function buildNormalFace(time) {
   })
   const monthDigits = createDigitRow(2, 324, 161, 18, 30, 20, 'seg_med')
 
-  const tempWidget = createWidget(widget.TEXT, {
-    x: 91,
-    y: 210,
-    w: 56,
-    h: 28,
-    color: 0x141614,
-    text_size: 22,
-    align_h: align.LEFT,
-    align_v: align.CENTER_V,
-    text: '--°'
-  })
-
-  const ampmWidget = createWidget(widget.TEXT, {
-    x: 91,
-    y: 244,
-    w: 52,
-    h: 24,
-    color: 0x141614,
-    text_size: 18,
-    align_h: align.LEFT,
-    align_v: align.CENTER_V,
-    text: '24H'
-  })
-
-  const batPctWidget = createWidget(widget.TEXT, {
-    x: 91,
-    y: 274,
-    w: 58,
-    h: 26,
-    color: 0x141614,
-    text_size: 20,
-    align_h: align.LEFT,
-    align_v: align.CENTER_V,
-    text: '100%'
-  })
-
+  // Full-width weekday strip across the entire LCD (x = 92..374)
   const weekdayStripWidgets = WEEKDAYS_SHORT.map((label, idx) =>
     createWidget(widget.TEXT, {
-      x: 144 + idx * 32,
+      x: 92 + idx * 40,
       y: 199,
-      w: 32,
+      w: 40,
       h: 18,
       color: 0x8c8b76,
       text_size: 13,
@@ -232,16 +173,17 @@ function buildNormalFace(time) {
     })
   )
 
-  const hourDigits = createDigitRow(2, 144, 224, 42, 80, 44, 'seg_big')
+  // Hero 52x86 7-segment Clock (HH:MM) + Seconds (20x36)
+  const hourDigits = createDigitRow(2, 94, 224, 52, 86, 55, 'seg_big')
   createWidget(widget.IMG, {
-    x: 230,
+    x: 202,
     y: 224,
-    w: 15,
-    h: 80,
+    w: 17,
+    h: 86,
     src: 'seg_big_colon.png'
   })
-  const minDigits = createDigitRow(2, 245, 224, 42, 80, 44, 'seg_big')
-  const secDigits = createDigitRow(2, 336, 228, 18, 32, 20, 'seg_sec')
+  const minDigits = createDigitRow(2, 220, 224, 52, 86, 55, 'seg_big')
+  const secDigits = createDigitRow(2, 332, 228, 20, 36, 22, 'seg_sec')
 
   // =========================================================================
   // BOTTOM ZONE: ACTIVITY (7-seg Distance KM + 5-digit 7-seg Stepcount)
@@ -269,7 +211,6 @@ function buildNormalFace(time) {
     setDigitRow(hourDigits, padZero(rawH, 2), 'seg_big')
     setDigitRow(minDigits, padZero(m, 2), 'seg_big')
     setDigitRow(secDigits, padZero(s, 2), 'seg_sec')
-    ampmWidget.setProperty(prop.TEXT, '24H')
 
     setDigitRow(dayDigits, padZero(time.getDate(), 2), 'seg_med')
     setDigitRow(monthDigits, padZero(time.getMonth(), 2), 'seg_med')
@@ -287,20 +228,14 @@ function buildNormalFace(time) {
 
   const updateBattery = () => {
     const pct = Math.max(0, Math.min(100, battery.getCurrent() || 0))
-    batPctWidget.setProperty(prop.TEXT, `${pct}%`)
-  }
+    setDigitRow(batDigits, padZero(pct, 3), 'seg_w', true)
 
-  const updateHeartRate = () => {
-    const hr = heartRate.getCurrent() || heartRate.getLast() || 0
-    setDigitRow(hrDigits, padZero(hr, 3), 'seg_w', false)
-
-    let zone = -1
-    if (hr > 0 && hr < 65) zone = 0
-    else if (hr >= 65 && hr < 120) zone = 1
-    else if (hr >= 120) zone = 2
+    let zone = 2
+    if (pct <= 20) zone = 0
+    else if (pct < 70) zone = 1
 
     for (let i = 0; i < 3; i++) {
-      hrGaugeWidgets[i].setProperty(prop.COLOR, i === zone ? HR_COLOR_LIT[i] : HR_COLOR_DIM[i])
+      batGaugeWidgets[i].setProperty(prop.COLOR, i === zone ? BAT_COLOR_LIT[i] : BAT_COLOR_DIM[i])
     }
   }
 
@@ -315,39 +250,10 @@ function buildNormalFace(time) {
     setDigitRow(distDecDigits, padZero(Number(decPart), 2), 'seg_w', false)
   }
 
-  const updateWeather = () => {
-    if (!weather) return
-    try {
-      const forecast =
-        typeof weather.getForecastWeather === 'function'
-          ? weather.getForecastWeather()
-          : typeof weather.getForecast === 'function'
-          ? weather.getForecast()
-          : null
-      if (forecast && forecast.forecastData && forecast.forecastData.data && forecast.forecastData.data.length > 0) {
-        const today = forecast.forecastData.data[0]
-        const temp =
-          forecast.current !== undefined && forecast.current !== null
-            ? forecast.current
-            : today.high !== undefined
-            ? today.high
-            : null
-        if (temp !== null && temp !== undefined) {
-          tempWidget.setProperty(prop.TEXT, `${Math.round(temp)}°`)
-        }
-        weatherIconWidget.setProperty(prop.SRC, mapWeatherIcon(today.index))
-      }
-    } catch (_) {
-      // Keep fallback
-    }
-  }
-
   const updateAll = () => {
     updateTime()
     updateBattery()
-    updateHeartRate()
     updateActivity()
-    updateWeather()
   }
 
   updateAll()
@@ -369,13 +275,9 @@ function buildNormalFace(time) {
   time.onPerMinute(() => {
     updateTime()
     updateBattery()
-    updateHeartRate()
     updateActivity()
   })
 
-  try {
-    heartRate.onCurrentChange(updateHeartRate)
-  } catch (_) {}
   try {
     step.onChange(updateActivity)
   } catch (_) {}
