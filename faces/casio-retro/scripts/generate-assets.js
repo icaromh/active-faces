@@ -347,12 +347,13 @@ async function main() {
     .toBuffer()
   fs.writeFileSync(path.join(OUT_DIR, 'icon.png'), demoBuf)
 
-  // 3. Full-res 466x466 visual preview
-  const scratchDir = '/Users/icaromh/.gemini/antigravity/brain/589b33c4-861b-4549-89a0-e07ee5aa98e8/scratch'
-  fs.mkdirSync(scratchDir, { recursive: true })
-  await sharp(Buffer.from(buildBackgroundSvg(true, catPhotos)))
-    .png({ compressionLevel: 9 })
-    .toFile(path.join(scratchDir, 'casio_retro_preview.png'))
+  // 3. Optional full-res 466x466 visual preview (set PREVIEW_OUT=/path/to/preview.png)
+  if (process.env.PREVIEW_OUT) {
+    fs.mkdirSync(path.dirname(process.env.PREVIEW_OUT), { recursive: true })
+    await sharp(Buffer.from(buildBackgroundSvg(true, catPhotos)))
+      .png({ compressionLevel: 9 })
+      .toFile(process.env.PREVIEW_OUT)
+  }
 
   // 4. 7-segment digit sprites
   // Main LCD clock (62x100, giant hero Casio dark LCD ink)

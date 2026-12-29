@@ -2,6 +2,31 @@
 
 Custom watch faces for the **Amazfit Active 3 (Active 3 Premium)** built on **Zepp OS 5.0 (API Level 4.2)**.
 
+## Watch Faces
+
+### 1. Casio Retro LCD (`faces/casio-retro`)
+
+![Casio Retro LCD Preview](faces/casio-retro/assets/active3/icon.png)
+
+A full-screen (`466 × 466`) retro Casio-inspired tactical watch face with a pure black AMOLED border:
+
+- **Center LCD (`354 × 194 px`):** Olive-sage Casio LCD with subtle ghost segments, giant **`62 × 100 px` 24-hour clock** (`HH:MM`), live seconds (`SS`), full weekday name (`MONDAY`–`SUNDAY`), `DD-MM` date box, and full-width `MO TU WE TH FR SA SU` indicator strip.
+- **Top (`VITALS`):** 3-digit 7-segment **Battery %**, 3-level **Battery Gauge (`L / N / H`)**, and two customizable framed miniature photo badges (`assets-src/siames.png` & `assets-src/viralata.png`).
+- **Bottom (`ACTIVITY`):** 7-segment **Distance (`KM`)** (`XX.XX`) and 5-digit **Step Count**.
+- **AOD Mode:** Pure black AMOLED background with dimmed olive-sage `62 × 100 px` 24-hour time and `WEEKDAY DD-MM` date (`< 10%` lit pixels, no seconds timer in AOD).
+
+Regenerate PNG assets after editing [faces/casio-retro/scripts/generate-assets.js](faces/casio-retro/scripts/generate-assets.js):
+
+```bash
+NODE_PATH="$(npm root -g)/@zeppos/zeus-cli/node_modules" node faces/casio-retro/scripts/generate-assets.js
+```
+
+### 2. Starter Digital (`faces/starter-digital`)
+
+Minimal starter template configured for Amazfit Active 3 (`466 × 466`, API Level 4.2) to copy when starting a new watch face.
+
+---
+
 ## Quick Specs (Amazfit Active 3)
 
 | Property | Value |
@@ -26,7 +51,8 @@ active-faces/
 │   └── watchface-development.md# Full Zepp OS watchface development & deployment guide
 ├── downloads/                  # Local simulator installers (gitignored)
 └── faces/
-    └── starter-digital/        # Verified starter watchface for Active 3
+    ├── casio-retro/            # Full-screen retro Casio LCD watchface (24h, AOD, custom badges)
+    └── starter-digital/        # Minimal starter template for Active 3
 ```
 
 ## Installed Dev Kit & Prerequisites
@@ -37,40 +63,40 @@ active-faces/
    npm install -g @zeppos/zeus-cli --allow-scripts=esbuild,sharp,core-js
    zeus --version
    ```
-3. **Zepp OS Simulator (macOS Apple Silicon)**:
-   - Downloaded to `downloads/simulator-2.1.3-macos-arm64.dmg` (gitignored).
-   - Open the `.dmg`, drag **Zepp OS Simulator** to `/Applications`, launch it, sign in with your Zepp Developer account, download the **Active 3** device image inside the simulator, and enable **Developer Bridge**.
-4. **Zepp Developer Account**:
+3. **Zepp OS Simulator (macOS Apple Silicon):**
+   - Download from [docs.zepp.com/docs/guides/tools/simulator/download](https://docs.zepp.com/docs/guides/tools/simulator/download) (local `.dmg` files go in `downloads/`, which is gitignored).
+   - Sign in with your Zepp Developer account, download the **Active 3** device image, and enable **Developer Bridge**.
+4. **Zepp Developer Account:**
    - Register/sign in at [console.zepp.com](https://console.zepp.com/) (required for Simulator login and `zeus preview` QR code generation).
 
 ## Quickstart
 
-### Build the Starter Watchface
+### Build a Watch Face
 
 ```bash
-cd faces/starter-digital
+cd faces/casio-retro
 zeus build
 ```
 
-This compiles JS via Rollup + QuickJS (`QJSC`), converts PNG assets to TGA, and outputs a `.zab` package in `faces/starter-digital/dist/`.
+This compiles JS via Rollup + QuickJS (`QJSC`), converts PNG assets to TGA, and outputs a `.zab` package in `dist/`.
 
-### Run in the Simulator
+### Run Live Preview in the Simulator
 
 1. Launch **Zepp OS Simulator** and enable **Developer Bridge**.
 2. Run:
    ```bash
-   cd faces/starter-digital
-   zeus dev
+   cd faces/casio-retro
+   zeus dev --target "Amazfit Active 3 Premium"
    ```
 
-### Test on Your Physical Amazfit Active 3
+### Install on Your Physical Amazfit Active 3
 
 1. In the **Zepp App** on your phone: **Profile → Settings → About**, then tap the **Zepp logo 7 times** to enable **Developer Mode**.
 2. Log in to Zeus CLI once: `zeus login`
-3. Generate a preview QR code:
+3. Start a local Wi-Fi preview QR code (phone and Mac on the same Wi-Fi):
    ```bash
-   cd faces/starter-digital
-   zeus preview
+   cd faces/casio-retro
+   zeus preview --local --target "Amazfit Active 3 Premium"
    ```
 4. In the **Zepp App**: **Profile → Active 3 → Developer Mode → Scan icon (top right)**, scan the QR code, and tap **Install**.
 
