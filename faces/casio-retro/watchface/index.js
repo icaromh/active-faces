@@ -1,6 +1,6 @@
 import { getScene, SCENE_AOD } from '@zos/app'
 import { createWidget, widget, align, prop } from '@zos/ui'
-import { Time, Battery, Step, HeartRate, Calorie, Distance, Weather } from '@zos/sensor'
+import { Time, Battery, Step, HeartRate, Distance, Weather } from '@zos/sensor'
 
 const SCREEN_SIZE = 466
 
@@ -76,25 +76,25 @@ function buildAodFace(time) {
 
   const aodDateWidget = createWidget(widget.TEXT, {
     x: 80,
-    y: 146,
+    y: 132,
     w: SCREEN_SIZE - 160,
     h: 34,
     color: 0x6b7c68,
     text_size: 24,
     align_h: align.CENTER_H,
     align_v: align.CENTER_V,
-    text: 'MON 08-26'
+    text: 'MON 28-12'
   })
 
-  const aodHourDigits = createDigitRow(2, 146, 198, 34, 56, 38, 'seg_aod')
+  const aodHourDigits = createDigitRow(2, 138, 188, 42, 80, 44, 'seg_aod')
   createWidget(widget.IMG, {
-    x: 224,
-    y: 198,
-    w: 12,
-    h: 56,
+    x: 226,
+    y: 188,
+    w: 15,
+    h: 80,
     src: 'seg_aod_colon.png'
   })
-  const aodMinDigits = createDigitRow(2, 240, 198, 34, 56, 38, 'seg_aod')
+  const aodMinDigits = createDigitRow(2, 242, 188, 42, 80, 44, 'seg_aod')
 
   const updateAod = () => {
     const hStr = padZero(time.getHours(), 2)
@@ -116,7 +116,6 @@ function buildNormalFace(time) {
   const battery = new Battery()
   const step = new Step()
   const heartRate = new HeartRate()
-  const calorie = new Calorie()
   const distance = new Distance()
   let weather = null
   try {
@@ -185,11 +184,11 @@ function buildNormalFace(time) {
 
   const tempWidget = createWidget(widget.TEXT, {
     x: 91,
-    y: 198,
-    w: 64,
+    y: 210,
+    w: 56,
     h: 28,
     color: 0x141614,
-    text_size: 23,
+    text_size: 22,
     align_h: align.LEFT,
     align_v: align.CENTER_V,
     text: '--°'
@@ -197,11 +196,11 @@ function buildNormalFace(time) {
 
   const ampmWidget = createWidget(widget.TEXT, {
     x: 91,
-    y: 226,
-    w: 56,
+    y: 244,
+    w: 52,
     h: 24,
     color: 0x141614,
-    text_size: 19,
+    text_size: 18,
     align_h: align.LEFT,
     align_v: align.CENTER_V,
     text: '24H'
@@ -209,8 +208,8 @@ function buildNormalFace(time) {
 
   const batPctWidget = createWidget(widget.TEXT, {
     x: 91,
-    y: 252,
-    w: 66,
+    y: 274,
+    w: 58,
     h: 26,
     color: 0x141614,
     text_size: 20,
@@ -221,9 +220,9 @@ function buildNormalFace(time) {
 
   const weekdayStripWidgets = WEEKDAYS_SHORT.map((label, idx) =>
     createWidget(widget.TEXT, {
-      x: 158 + idx * 30,
-      y: 200,
-      w: 30,
+      x: 144 + idx * 32,
+      y: 199,
+      w: 32,
       h: 18,
       color: 0x8c8b76,
       text_size: 13,
@@ -233,31 +232,16 @@ function buildNormalFace(time) {
     })
   )
 
-  const hourDigits = createDigitRow(2, 160, 222, 34, 56, 38, 'seg_big')
+  const hourDigits = createDigitRow(2, 144, 224, 42, 80, 44, 'seg_big')
   createWidget(widget.IMG, {
-    x: 235,
-    y: 222,
-    w: 12,
-    h: 56,
+    x: 230,
+    y: 224,
+    w: 15,
+    h: 80,
     src: 'seg_big_colon.png'
   })
-  const minDigits = createDigitRow(2, 250, 222, 34, 56, 38, 'seg_big')
-  const secDigits = createDigitRow(2, 330, 222, 18, 30, 21, 'seg_med')
-
-  const batSegments = []
-  for (let i = 0; i < 10; i++) {
-    batSegments.push(
-      createWidget(widget.IMG, {
-        x: 117 + i * 11,
-        y: 288,
-        w: 10,
-        h: 18,
-        src: 'bat_off.png'
-      })
-    )
-  }
-
-  const calDigits = createDigitRow(4, 294, 286, 14, 22, 17, 'seg_cal')
+  const minDigits = createDigitRow(2, 245, 224, 42, 80, 44, 'seg_big')
+  const secDigits = createDigitRow(2, 336, 228, 18, 32, 20, 'seg_sec')
 
   // =========================================================================
   // BOTTOM ZONE: ACTIVITY (7-seg Distance KM + 5-digit 7-seg Stepcount)
@@ -284,7 +268,7 @@ function buildNormalFace(time) {
 
     setDigitRow(hourDigits, padZero(rawH, 2), 'seg_big')
     setDigitRow(minDigits, padZero(m, 2), 'seg_big')
-    setDigitRow(secDigits, padZero(s, 2), 'seg_med')
+    setDigitRow(secDigits, padZero(s, 2), 'seg_sec')
     ampmWidget.setProperty(prop.TEXT, '24H')
 
     setDigitRow(dayDigits, padZero(time.getDate(), 2), 'seg_med')
@@ -298,16 +282,12 @@ function buildNormalFace(time) {
   }
 
   const updateSecondsOnly = () => {
-    setDigitRow(secDigits, padZero(time.getSeconds(), 2), 'seg_med')
+    setDigitRow(secDigits, padZero(time.getSeconds(), 2), 'seg_sec')
   }
 
   const updateBattery = () => {
     const pct = Math.max(0, Math.min(100, battery.getCurrent() || 0))
     batPctWidget.setProperty(prop.TEXT, `${pct}%`)
-    const litCount = Math.round(pct / 10)
-    for (let i = 0; i < 10; i++) {
-      batSegments[i].setProperty(prop.SRC, i < litCount ? 'bat_on.png' : 'bat_off.png')
-    }
   }
 
   const updateHeartRate = () => {
@@ -333,9 +313,6 @@ function buildNormalFace(time) {
     const [intPart, decPart] = distKm.toFixed(2).split('.')
     setDigitRow(distIntDigits, padZero(Number(intPart), 2), 'seg_w', false)
     setDigitRow(distDecDigits, padZero(Number(decPart), 2), 'seg_w', false)
-
-    const cals = calorie.getCurrent() || 0
-    setDigitRow(calDigits, padZero(cals, 4), 'seg_cal', true)
   }
 
   const updateWeather = () => {

@@ -229,19 +229,13 @@ function buildBackgroundSvg(includeDemoValues = false, catPhotos = {}) {
     sevenSegGroup('8', 344, 161, 18, 30, ghostDark)
 
   const ghostTime =
-    sevenSegGroup('8', 160, 222, 34, 56, ghostDark) +
-    sevenSegGroup('8', 198, 222, 34, 56, ghostDark) +
-    colonGroup(235, 222, 12, 56, ghostDark) +
-    sevenSegGroup('8', 250, 222, 34, 56, ghostDark) +
-    sevenSegGroup('8', 288, 222, 34, 56, ghostDark) +
-    sevenSegGroup('8', 330, 222, 18, 30, ghostDark) +
-    sevenSegGroup('8', 351, 222, 18, 30, ghostDark)
-
-  const ghostCal =
-    sevenSegGroup('8', 294, 286, 14, 22, ghostDark) +
-    sevenSegGroup('8', 311, 286, 14, 22, ghostDark) +
-    sevenSegGroup('8', 328, 286, 14, 22, ghostDark) +
-    sevenSegGroup('8', 345, 286, 14, 22, ghostDark)
+    sevenSegGroup('8', 144, 224, 42, 80, ghostDark) +
+    sevenSegGroup('8', 188, 224, 42, 80, ghostDark) +
+    colonGroup(231, 224, 13, 80, ghostDark) +
+    sevenSegGroup('8', 245, 224, 42, 80, ghostDark) +
+    sevenSegGroup('8', 289, 224, 42, 80, ghostDark) +
+    sevenSegGroup('8', 336, 228, 18, 32, ghostDark) +
+    sevenSegGroup('8', 356, 228, 18, 32, ghostDark)
 
   const ghostDist =
     sevenSegGroup('8', 121, 368, 20, 34, ghostWhite) +
@@ -260,13 +254,6 @@ function buildBackgroundSvg(includeDemoValues = false, catPhotos = {}) {
   // Optional demo values for icon.png preview
   let demoLayer = ''
   if (includeDemoValues) {
-    let demoBat = ''
-    for (let i = 0; i < 9; i++) {
-      const bx = 117 + i * 11
-      demoBat += `<polygon points="${bx + 3},289 ${bx + 9},289 ${bx + 6},305 ${bx},305" fill="#141614"/>`
-    }
-    demoBat += `<polygon points="219,289 225,289 222,305 216,305" fill="#9D9C87"/>`
-
     demoLayer = `
       <!-- Demo HR Gauge & HR 072 -->
       <rect x="178" y="82" width="16" height="14" rx="2" fill="#16A34A"/>
@@ -288,28 +275,23 @@ function buildBackgroundSvg(includeDemoValues = false, catPhotos = {}) {
       <rect x="313" y="174" width="8" height="3.5" rx="1" fill="#141614"/>
       ${sevenSegGroup('1', 324, 161, 18, 30, '#141614')}
       ${sevenSegGroup('2', 344, 161, 18, 30, '#141614')}
-      <text x="93" y="220" fill="#141614" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="22">25°</text>
-      <text x="93" y="246" fill="#141614" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="18">24H</text>
-      <text x="93" y="272" fill="#141614" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="19">90%</text>
-      <text x="173" y="214" fill="#141614" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="13" text-anchor="middle">MO</text>
-      <text x="203" y="214" fill="#8C8B76" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" text-anchor="middle">TU</text>
-      <text x="233" y="214" fill="#8C8B76" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" text-anchor="middle">WE</text>
-      <text x="263" y="214" fill="#8C8B76" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" text-anchor="middle">TH</text>
-      <text x="293" y="214" fill="#8C8B76" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" text-anchor="middle">FR</text>
-      <text x="323" y="214" fill="#8C8B76" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" text-anchor="middle">SA</text>
-      <text x="353" y="214" fill="#8C8B76" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" text-anchor="middle">SU</text>
-      ${sevenSegGroup('2', 160, 222, 34, 56, '#141614')}
-      ${sevenSegGroup('0', 198, 222, 34, 56, '#141614')}
-      ${colonGroup(235, 222, 12, 56, '#141614')}
-      ${sevenSegGroup('3', 250, 222, 34, 56, '#141614')}
-      ${sevenSegGroup('4', 288, 222, 34, 56, '#141614')}
-      ${sevenSegGroup('3', 330, 222, 18, 30, '#141614')}
-      ${sevenSegGroup('6', 351, 222, 18, 30, '#141614')}
-      ${demoBat}
-      ${sevenSegGroup('1', 294, 286, 14, 22, '#141614')}
-      ${sevenSegGroup('5', 311, 286, 14, 22, '#141614')}
-      ${sevenSegGroup('6', 328, 286, 14, 22, '#141614')}
-      ${sevenSegGroup('3', 345, 286, 14, 22, '#141614')}
+      <text x="93" y="232" fill="#141614" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="22">25°</text>
+      <text x="93" y="264" fill="#141614" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="18">24H</text>
+      <text x="93" y="296" fill="#141614" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="20">90%</text>
+      <text x="160" y="213" fill="#141614" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="13" text-anchor="middle">MO</text>
+      <text x="192" y="213" fill="#8C8B76" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" text-anchor="middle">TU</text>
+      <text x="224" y="213" fill="#8C8B76" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" text-anchor="middle">WE</text>
+      <text x="256" y="213" fill="#8C8B76" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" text-anchor="middle">TH</text>
+      <text x="288" y="213" fill="#8C8B76" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" text-anchor="middle">FR</text>
+      <text x="320" y="213" fill="#8C8B76" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" text-anchor="middle">SA</text>
+      <text x="352" y="213" fill="#8C8B76" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" text-anchor="middle">SU</text>
+      ${sevenSegGroup('2', 144, 224, 42, 80, '#141614')}
+      ${sevenSegGroup('0', 188, 224, 42, 80, '#141614')}
+      ${colonGroup(231, 224, 13, 80, '#141614')}
+      ${sevenSegGroup('3', 245, 224, 42, 80, '#141614')}
+      ${sevenSegGroup('4', 289, 224, 42, 80, '#141614')}
+      ${sevenSegGroup('3', 336, 228, 18, 32, '#141614')}
+      ${sevenSegGroup('6', 356, 228, 18, 32, '#141614')}
       <!-- Demo Bottom Activity -->
       ${sevenSegGroup('1', 121, 368, 20, 34, '#ECEFF4')}
       ${sevenSegGroup('2', 142, 368, 20, 34, '#ECEFF4')}
@@ -440,19 +422,10 @@ function buildBackgroundSvg(includeDemoValues = false, catPhotos = {}) {
       <!-- Date box -->
       <rect x="264" y="155" width="110" height="42" rx="5" fill="none" stroke="#181A18" stroke-width="1.8"/>
       <!-- Weekday strip subtle trough -->
-      <rect x="156" y="200" width="218" height="18" rx="3" fill="#000000" fill-opacity="0.06"/>
-      <!-- Battery bar box -->
-      <rect x="92" y="283" width="142" height="28" rx="5" fill="none" stroke="#181A18" stroke-width="1.8"/>
-      <!-- Lightning bolt inside battery box -->
-      <polygon points="106,288 100,297 104,297 102,306 110,295 106,295" fill="#141614"/>
-      <!-- Calories box -->
-      <rect x="242" y="283" width="132" height="28" rx="5" fill="none" stroke="#181A18" stroke-width="1.8"/>
-      <!-- Flame icon inside calories box -->
-      <path d="M259,288 C259,288 264,293 264,298 C264,301.3 261.5,304 258.5,304 C255.5,304 253,301.3 253,298 C253,295.5 254.5,293.5 255.5,292 C255.5,294 256.8,295 257.5,295 C256.5,292.5 257.5,289.5 259,288 Z" fill="#141614"/>
-      <circle cx="258.5" cy="300" r="1.8" fill="#B8B7A2"/>
+      <rect x="144" y="199" width="230" height="18" rx="3" fill="#000000" fill-opacity="0.06"/>
 
       <!-- Alarm bell icon below seconds -->
-      <g transform="translate(342, 258)">
+      <g transform="translate(346, 272)">
         <path d="M9,2 C5.8,2 3.5,4.3 3.5,7.5 L3.5,11.5 L2,13.5 L16,13.5 L14.5,11.5 L14.5,7.5 C14.5,4.3 12.2,2 9,2 Z" fill="none" stroke="#141614" stroke-width="1.6" stroke-linejoin="round"/>
         <circle cx="9" cy="15.2" r="1.4" fill="#141614"/>
         <path d="M1,5.5 C0.2,6.8 0.2,8.5 1,9.8" fill="none" stroke="#141614" stroke-width="1.4" stroke-linecap="round"/>
@@ -462,7 +435,6 @@ function buildBackgroundSvg(includeDemoValues = false, catPhotos = {}) {
       <!-- Ghost LCD digits -->
       ${ghostDate}
       ${ghostTime}
-      ${ghostCal}
 
       <!-- BOTTOM SECTION: ACTIVITY -->
       <!-- Tactical corner brackets (bottom) -->
@@ -509,19 +481,18 @@ async function main() {
     .toFile(path.join(scratchDir, 'casio_retro_preview.png'))
 
   // 4. 7-segment digit sprites
-  // Main LCD clock (34x56, dark LCD ink)
-  await generateDigitSprites('seg_big', 34, 56, '#141614', true, false)
+  // Main LCD clock (42x80, large hero Casio dark LCD ink)
+  await generateDigitSprites('seg_big', 42, 80, '#141614', true, false)
   // Medium LCD digits for date & seconds (18x30, dark LCD ink)
   await generateDigitSprites('seg_med', 18, 30, '#141614', false, true)
-  // Small LCD digits for calories (14x22, dark LCD ink)
-  await generateDigitSprites('seg_cal', 14, 22, '#141614', false, false)
+  // Seconds LCD digits (18x32, dark LCD ink)
+  await generateDigitSprites('seg_sec', 18, 32, '#141614', false, false)
   // White digits for HR, Distance & Stepcount (20x34, crisp white, with decimal dot)
   await generateDigitSprites('seg_w', 20, 34, '#ECEFF4', false, false, true)
-  // AOD dim olive-sage digits (34x56, low-power AMOLED safe)
-  await generateDigitSprites('seg_aod', 34, 56, '#8FA88B', true, false)
+  // AOD dim olive-sage digits (42x80, low-power AMOLED safe)
+  await generateDigitSprites('seg_aod', 42, 80, '#8FA88B', true, false)
 
-  // 5. Battery segments & weather icons
-  await generateBatterySprites()
+  // 5. Weather icons
   await generateWeatherSprites()
 
   const files = fs.readdirSync(OUT_DIR)
