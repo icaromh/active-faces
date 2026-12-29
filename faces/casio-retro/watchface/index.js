@@ -66,26 +66,26 @@ function buildAodFace(time) {
 
   const aodDateWidget = createWidget(widget.TEXT, {
     x: 40,
-    y: 126,
+    y: 118,
     w: SCREEN_SIZE - 80,
-    h: 34,
+    h: 36,
     color: 0x6b7c68,
-    text_size: 24,
+    text_size: 26,
     align_h: align.CENTER_H,
     align_v: align.CENTER_V,
     text: 'MONDAY 28-12'
   })
 
-  // Centered 52x86 hero AOD clock: 117..349 (total 232px)
-  const aodHourDigits = createDigitRow(2, 117, 184, 52, 86, 55, 'seg_aod')
+  // Centered 62x100 hero AOD clock: 93..373 (total 280px)
+  const aodHourDigits = createDigitRow(2, 93, 178, 62, 100, 66, 'seg_aod')
   createWidget(widget.IMG, {
-    x: 225,
-    y: 184,
-    w: 17,
-    h: 86,
+    x: 223,
+    y: 178,
+    w: 20,
+    h: 100,
     src: 'seg_aod_colon.png'
   })
-  const aodMinDigits = createDigitRow(2, 243, 184, 52, 86, 55, 'seg_aod')
+  const aodMinDigits = createDigitRow(2, 245, 178, 62, 100, 66, 'seg_aod')
 
   const updateAod = () => {
     const hStr = padZero(time.getHours(), 2)
@@ -122,83 +122,83 @@ function buildNormalFace(time) {
   // =========================================================================
   const batGaugeWidgets = [0, 1, 2].map((i) =>
     createWidget(widget.FILL_RECT, {
-      x: 158 + i * 20,
-      y: 82,
-      w: 16,
-      h: 14,
+      x: 156 + i * 22,
+      y: 70,
+      w: 18,
+      h: 15,
       radius: 2,
       color: BAT_COLOR_DIM[i]
     })
   )
 
-  const batDigits = createDigitRow(3, 228, 63, 20, 34, 23, 'seg_w')
+  const batDigits = createDigitRow(3, 232, 50, 22, 38, 25, 'seg_w')
 
   // =========================================================================
-  // CENTER LCD ZONE (Clean Hero Time + Full Weekday + DD-MM)
+  // CENTER LCD ZONE (Full-Screen Hero Time + Full Weekday + DD-MM)
   // =========================================================================
   const weekdayMainWidget = createWidget(widget.TEXT, {
-    x: 92,
-    y: 154,
-    w: 168,
-    h: 44,
+    x: 64,
+    y: 143,
+    w: 200,
+    h: 46,
     color: 0x141614,
-    text_size: 27,
+    text_size: 31,
     align_h: align.CENTER_H,
     align_v: align.CENTER_V,
     text: 'MONDAY'
   })
 
-  const dayDigits = createDigitRow(2, 272, 161, 18, 30, 20, 'seg_med')
+  const dayDigits = createDigitRow(2, 281, 149, 22, 34, 24, 'seg_med')
   createWidget(widget.IMG, {
-    x: 312,
-    y: 161,
-    w: 10,
-    h: 30,
+    x: 329,
+    y: 149,
+    w: 12,
+    h: 34,
     src: 'seg_med_dash.png'
   })
-  const monthDigits = createDigitRow(2, 324, 161, 18, 30, 20, 'seg_med')
+  const monthDigits = createDigitRow(2, 343, 149, 22, 34, 24, 'seg_med')
 
-  // Full-width weekday strip across the entire LCD (x = 92..374)
+  // Full-width weekday strip across the entire LCD (x = 64..402)
   const weekdayStripWidgets = WEEKDAYS_SHORT.map((label, idx) =>
     createWidget(widget.TEXT, {
-      x: 92 + idx * 40,
-      y: 199,
-      w: 40,
-      h: 18,
+      x: 64 + idx * 48,
+      y: 194,
+      w: 48,
+      h: 20,
       color: 0x8c8b76,
-      text_size: 13,
+      text_size: 15,
       align_h: align.CENTER_H,
       align_v: align.CENTER_V,
       text: label
     })
   )
 
-  // Hero 52x86 7-segment Clock (HH:MM) + Seconds (20x36)
-  const hourDigits = createDigitRow(2, 94, 224, 52, 86, 55, 'seg_big')
+  // Hero 62x100 7-segment Clock (HH:MM) + Seconds (24x42)
+  const hourDigits = createDigitRow(2, 66, 220, 62, 100, 66, 'seg_big')
   createWidget(widget.IMG, {
-    x: 202,
-    y: 224,
-    w: 17,
-    h: 86,
+    x: 196,
+    y: 220,
+    w: 20,
+    h: 100,
     src: 'seg_big_colon.png'
   })
-  const minDigits = createDigitRow(2, 220, 224, 52, 86, 55, 'seg_big')
-  const secDigits = createDigitRow(2, 332, 228, 20, 36, 22, 'seg_sec')
+  const minDigits = createDigitRow(2, 218, 220, 62, 100, 66, 'seg_big')
+  const secDigits = createDigitRow(2, 352, 224, 24, 42, 26, 'seg_sec')
 
   // =========================================================================
   // BOTTOM ZONE: ACTIVITY (7-seg Distance KM + 5-digit 7-seg Stepcount)
   // =========================================================================
-  const distIntDigits = createDigitRow(2, 121, 368, 20, 34, 21, 'seg_w')
+  const distIntDigits = createDigitRow(2, 112, 374, 22, 38, 24, 'seg_w')
   createWidget(widget.IMG, {
-    x: 163,
-    y: 368,
-    w: 7,
-    h: 34,
+    x: 160,
+    y: 374,
+    w: 8,
+    h: 38,
     src: 'seg_w_dot.png'
   })
-  const distDecDigits = createDigitRow(2, 171, 368, 20, 34, 21, 'seg_w')
+  const distDecDigits = createDigitRow(2, 170, 374, 22, 38, 24, 'seg_w')
 
-  const stepDigits = createDigitRow(5, 237, 368, 20, 34, 22, 'seg_w')
+  const stepDigits = createDigitRow(5, 238, 374, 22, 38, 24, 'seg_w')
 
   // =========================================================================
   // UPDATE FUNCTIONS
