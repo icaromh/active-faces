@@ -4,7 +4,24 @@ Custom watch faces for the **Amazfit Active 3 (Active 3 Premium)** built on **Ze
 
 ## Watch Faces
 
-### 1. Casio Retro LCD (`faces/casio-retro`)
+### 1. Cartographer Pocket — *Cartógrafo de Bolso* (`faces/cartographer-pocket`)
+
+![Cartographer Pocket Preview](faces/cartographer-pocket/assets/active3/icon.png)
+
+A warm, tactile "Pocket Cartographer" circular watch face (`466 × 466`) preserving the full-screen data hierarchy with an organic non-neon palette:
+
+- **Palette & Surfaces:** Warm graphite outer dial (`#1E1D1A`), warm parchment LCD (`#F1EEE3`), moss-green structural bezel (`#324B39`) with double antique-gold hairline trim (`#C79B44`), and serif cartography headers (`VITALS` / `ACTIVITY`) with fine segmented dividers.
+- **Circular Cat Medallions:** 2× supersampled anti-aliased circular coins with distinct metallic rims — thin copper/bronze rim (`coin_normal.png`) for the Siamese and milled antique-gold rim (`coin_rare.png`) for the mixed-breed cat.
+- **Dynamic Weekday Pill:** Moss-green pill with thin gold border (`day_pill.png`) that tracks the current day across `MO`–`SU`, paired with full weekday name, `DD-MM` date, giant `62 × 100 px` 24-hour clock, live seconds, Battery % + organic `L / N / H` gauge, `DISTANCE KM`, and `STEPCOUNT`.
+- **Lean AOD Mode:** Pure black AMOLED background (`#000000`), dimmed antique-parchment `62 × 100 px` clock (`#9E9378`) + date (`< 10%` lit pixels, no seconds timer).
+
+Regenerate PNG assets after editing [faces/cartographer-pocket/scripts/generate-assets.js](faces/cartographer-pocket/scripts/generate-assets.js):
+
+```bash
+NODE_PATH="$(npm root -g)/@zeppos/zeus-cli/node_modules" node faces/cartographer-pocket/scripts/generate-assets.js
+```
+
+### 2. Casio Retro LCD (`faces/casio-retro`)
 
 ![Casio Retro LCD Preview](faces/casio-retro/assets/active3/icon.png)
 
@@ -21,7 +38,7 @@ Regenerate PNG assets after editing [faces/casio-retro/scripts/generate-assets.j
 NODE_PATH="$(npm root -g)/@zeppos/zeus-cli/node_modules" node faces/casio-retro/scripts/generate-assets.js
 ```
 
-### 2. Starter Digital (`faces/starter-digital`)
+### 3. Starter Digital (`faces/starter-digital`)
 
 Minimal starter template configured for Amazfit Active 3 (`466 × 466`, API Level 4.2) to copy when starting a new watch face.
 
@@ -51,6 +68,7 @@ active-faces/
 │   └── watchface-development.md# Full Zepp OS watchface development & deployment guide
 ├── downloads/                  # Local simulator installers (gitignored)
 └── faces/
+    ├── cartographer-pocket/    # "Cartógrafo de Bolso" watchface (warm graphite, parchment, moss & gold)
     ├── casio-retro/            # Full-screen retro Casio LCD watchface (24h, AOD, custom badges)
     └── starter-digital/        # Minimal starter template for Active 3
 ```

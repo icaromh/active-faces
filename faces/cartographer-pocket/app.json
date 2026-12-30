@@ -1,0 +1,64 @@
+{
+  "configVersion": "v3",
+  "app": {
+    "appId": 1000003,
+    "appName": "Cartographer Pocket",
+    "appType": "watchface",
+    "version": {
+      "code": 1,
+      "name": "1.0.0"
+    },
+    "icon": "icon.png",
+    "vender": "icaromh",
+    "description": "Pocket Cartographer circular watchface for Amazfit Active 3 (warm graphite, parchment LCD, moss green, antique gold medallions)"
+  },
+  "permissions": [
+    "data:user.hd.step",
+    "data:user.hd.distance"
+  ],
+  "runtime": {
+    "apiVersion": {
+      "compatible": "4.0.0",
+      "target": "4.2.0",
+      "minVersion": "4.0.0"
+    }
+  },
+  "targets": {
+    "active3": {
+      "module": {
+        "watchface": {
+          "path": "watchface/index",
+          "main": 1,
+          "editable": 0,
+          "lockscreen": 1,
+          "hightCost": 0
+        }
+      },
+      "platforms": [
+        {
+          "name": "Active 3 Premium",
+          "deviceSource": 10944768
+        },
+        {
+          "name": "Active 3 Premium (Variant B)",
+          "deviceSource": 10944769
+        },
+        {
+          "name": "Active 3 Premium (Variant C)",
+          "deviceSource": 10944771
+        },
+        {
+          "name": "Active 3 Premium (Variant D)",
+          "deviceSource": 10948867
+        }
+      ],
+      "designWidth": 466
+    }
+  },
+  "i18n": {
+    "en-US": {
+      "appName": "Cartographer Pocket"
+    }
+  },
+  "defaultLanguage": "en-US"
+}
