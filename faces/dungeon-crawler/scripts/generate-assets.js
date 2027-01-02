@@ -261,6 +261,12 @@ async function generateModularSprites() {
       `${name}.png`
     )
   }
+
+  // Transparent 4x4 sprite for invisible BUTTON touch hitboxes in Edit Mode
+  await svgToPng(
+    `<svg width="4" height="4" viewBox="0 0 4 4" xmlns="http://www.w3.org/2000/svg"></svg>`,
+    'btn_clear.png'
+  )
 }
 
 function buildBackgroundSvg(includeDemoValues = false) {

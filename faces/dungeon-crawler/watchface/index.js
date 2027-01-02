@@ -1,5 +1,5 @@
-import { getScene, SCENE_AOD, SCENE_SETTINGS } from '@zos/app'
-import { createWidget, widget, align, prop, event } from '@zos/ui'
+import { getScene, SCENE_AOD } from '@zos/app'
+import { createWidget, widget, align, prop } from '@zos/ui'
 import { localStorage } from '@zos/storage'
 import {
   Time,
@@ -11,7 +11,9 @@ import {
   Stand,
   Stress,
   BloodOxygen,
-  Weather
+  Weather,
+  Vibrator,
+  VIBRATOR_SCENE_SHORT_LIGHT
 } from '@zos/sensor'
 
 const SCREEN_SIZE = 466
@@ -745,12 +747,29 @@ function buildHud(time, cfg, isEditMode) {
   return { updateAll }
 }
 
-function buildEditFace(time) {
-  let cfg = loadConfig()
-  const hud = buildHud(time, cfg, true)
-  let selectedIdx = 0
+function buildInteractiveFace(time) {
+  const cfg = loadConfig()
+  const hud = buildHud(time, cfg, false)
+  const vibrator = safeCreateSensor(Vibrator)
 
-  // Glowing cyan/gold selection highlight around the active slot
+  const buzz = () => {
+    try {
+      if (vibrator) {
+        vibrator.stop()
+        vibrator.setMode(VIBRATOR_SCENE_SHORT_LIGHT)
+        vibrator.start()
+      }
+    } catch (_) {}
+  }
+
+  let editMode = false
+  let selectedIdx = 0
+  let lastBannerTapMs = 0
+
+  // =========================================================================
+  // EDIT MODE OVERLAY (hidden during normal wear; toggled by double-tapping
+  // Princess Donut / the CRAWLER banner)
+  // =========================================================================
   const highlightBox = createWidget(widget.STROKE_RECT, {
     x: EDIT_SLOTS[0].box.x,
     y: EDIT_SLOTS[0].box.y,
@@ -761,59 +780,149 @@ function buildEditFace(time) {
     color: 0x38bdf8
   })
 
-  // Bottom Edit Bar: <  [SLOT: VALUE]  >
-  createWidget(widget.FILL_RECT, {
-    x: 68,
-    y: 414,
-    w: 330,
-    h: 38,
-    radius: 19,
+  // Bottom Edit Bar: <  [SLOT: VALUE]  >  + OK button above clock
+  const barBg = createWidget(widget.FILL_RECT, {
+    x: 56,
+    y: 410,
+    w: 354,
+    h: 42,
+    radius: 21,
     color: 0x0d1520
   })
-  createWidget(widget.STROKE_RECT, {
-    x: 68,
-    y: 414,
-    w: 330,
-    h: 38,
-    radius: 19,
+  const barBorder = createWidget(widget.STROKE_RECT, {
+    x: 56,
+    y: 410,
+    w: 354,
+    h: 42,
+    radius: 21,
     line_width: 2,
     color: 0x38bdf8
   })
 
-  const prevBtn = createWidget(widget.TEXT, {
-    x: 72,
-    y: 414,
-    w: 52,
-    h: 38,
-    color: 0x38bdf8,
+  const prevBtn = createWidget(widget.BUTTON, {
+    x: 60,
+    y: 410,
+    w: 50,
+    h: 42,
+    text: '<',
     text_size: 24,
-    align_h: align.CENTER_H,
-    align_v: align.CENTER_V,
-    text: '<'
+    color: 0x38bdf8,
+    normal_src: 'btn_clear.png',
+    press_src: 'btn_clear.png',
+    click_func: () => {
+      if (!editMode) return
+      selectedIdx = (selectedIdx - 1 + EDIT_SLOTS.length) % EDIT_SLOTS.length
+      buzz()
+      refreshEditUi()
+    }
   })
 
-  const slotLabelWidget = createWidget(widget.TEXT, {
-    x: 124,
-    y: 414,
-    w: 218,
-    h: 38,
-    color: 0xfde047,
+  const slotBtn = createWidget(widget.BUTTON, {
+    x: 110,
+    y: 410,
+    w: 246,
+    h: 42,
+    text: '',
     text_size: 16,
-    align_h: align.CENTER_H,
-    align_v: align.CENTER_V,
-    text: ''
+    color: 0xfde047,
+    normal_src: 'btn_clear.png',
+    press_src: 'btn_clear.png',
+    click_func: () => {
+      if (!editMode) return
+      cycleSelectedValue()
+    }
   })
 
-  const nextBtn = createWidget(widget.TEXT, {
-    x: 342,
-    y: 414,
-    w: 52,
-    h: 38,
-    color: 0x38bdf8,
+  const nextBtn = createWidget(widget.BUTTON, {
+    x: 356,
+    y: 410,
+    w: 50,
+    h: 42,
+    text: '>',
     text_size: 24,
-    align_h: align.CENTER_H,
-    align_v: align.CENTER_V,
-    text: '>'
+    color: 0x38bdf8,
+    normal_src: 'btn_clear.png',
+    press_src: 'btn_clear.png',
+    click_func: () => {
+      if (!editMode) return
+      selectedIdx = (selectedIdx + 1) % EDIT_SLOTS.length
+      buzz()
+      refreshEditUi()
+    }
+  })
+
+  const doneBtn = createWidget(widget.BUTTON, {
+    x: 185,
+    y: 228,
+    w: 96,
+    h: 32,
+    radius: 16,
+    normal_color: 0x15803d,
+    press_color: 0x22c55e,
+    text: 'DONE',
+    text_size: 16,
+    color: 0xffffff,
+    click_func: () => {
+      if (!editMode) return
+      setEditMode(false)
+    }
+  })
+
+  // Invisible direct-tap hit zones for each customizable slot (only active in Edit Mode)
+  const slotHitButtons = []
+  for (let i = 0; i < EDIT_SLOTS.length - 1; i++) {
+    const slotIdx = i
+    const b = EDIT_SLOTS[i].box
+    // Skip banner/crest double-tap area conflicts when not in edit mode (hidden when !editMode)
+    const btn = createWidget(widget.BUTTON, {
+      x: b.x,
+      y: b.y,
+      w: b.w,
+      h: b.h,
+      normal_src: 'btn_clear.png',
+      press_src: 'btn_clear.png',
+      click_func: () => {
+        if (!editMode) return
+        if (selectedIdx === slotIdx) {
+          cycleSelectedValue()
+        } else {
+          selectedIdx = slotIdx
+          buzz()
+          refreshEditUi()
+        }
+      }
+    })
+    slotHitButtons.push(btn)
+  }
+
+  // Always-active invisible double-tap trigger over Princess Donut + CRAWLER banner
+  const triggerBtn = createWidget(widget.BUTTON, {
+    x: 132,
+    y: 12,
+    w: 202,
+    h: 86,
+    normal_src: 'btn_clear.png',
+    press_src: 'btn_clear.png',
+    click_func: () => {
+      if (editMode) {
+        // In edit mode, tapping top crest/banner selects CREST (0) or cycles it
+        if (selectedIdx === 0) {
+          cycleSelectedValue()
+        } else {
+          selectedIdx = 0
+          buzz()
+          refreshEditUi()
+        }
+        return
+      }
+      const now = Date.now()
+      if (now - lastBannerTapMs < 800) {
+        lastBannerTapMs = 0
+        setEditMode(true)
+      } else {
+        lastBannerTapMs = now
+      }
+    }
   })
 
   const refreshEditUi = () => {
@@ -824,11 +933,11 @@ function buildEditFace(time) {
     highlightBox.setProperty(prop.H, slot.box.h)
 
     if (slot.key === 'reset') {
-      slotLabelWidget.setProperty(prop.TEXT, 'TAP TO RESET')
+      slotBtn.setProperty(prop.TEXT, 'TAP TO RESET')
       highlightBox.setProperty(prop.COLOR, 0xf59e0b)
     } else {
       const val = String(cfg[slot.key]).toUpperCase()
-      slotLabelWidget.setProperty(prop.TEXT, `${slot.label}: ${val}`)
+      slotBtn.setProperty(prop.TEXT, `${slot.label}: ${val}`)
       highlightBox.setProperty(prop.COLOR, 0x38bdf8)
     }
     hud.updateAll()
@@ -839,6 +948,7 @@ function buildEditFace(time) {
     if (slot.key === 'reset') {
       Object.assign(cfg, DEFAULT_CONFIG)
       saveConfig(cfg)
+      buzz()
       refreshEditUi()
       return
     }
@@ -847,57 +957,54 @@ function buildEditFace(time) {
     const curIdx = opts.indexOf(cfg[slot.key])
     cfg[slot.key] = opts[(curIdx + 1) % opts.length]
     saveConfig(cfg)
+    buzz()
     refreshEditUi()
   }
 
-  prevBtn.addEventListener(event.CLICK_UP, () => {
-    selectedIdx = (selectedIdx - 1 + EDIT_SLOTS.length) % EDIT_SLOTS.length
-    refreshEditUi()
-  })
-
-  nextBtn.addEventListener(event.CLICK_UP, () => {
-    selectedIdx = (selectedIdx + 1) % EDIT_SLOTS.length
-    refreshEditUi()
-  })
-
-  slotLabelWidget.addEventListener(event.CLICK_UP, cycleSelectedValue)
-
-  // Also allow tapping directly on any slot on the watchface to select & cycle it!
-  for (let i = 0; i < EDIT_SLOTS.length - 1; i++) {
-    const slotIdx = i
-    const b = EDIT_SLOTS[i].box
-    const hitZone = createWidget(widget.FILL_RECT, {
-      x: b.x,
-      y: b.y,
-      w: b.w,
-      h: b.h,
-      color: 0x000000,
-      alpha: 0
-    })
-    hitZone.addEventListener(event.CLICK_UP, () => {
-      if (selectedIdx === slotIdx) {
-        cycleSelectedValue()
-      } else {
-        selectedIdx = slotIdx
-        refreshEditUi()
-      }
-    })
+  const setEditMode = (enabled) => {
+    editMode = enabled
+    buzz()
+    highlightBox.setProperty(prop.VISIBLE, enabled)
+    barBg.setProperty(prop.VISIBLE, enabled)
+    barBorder.setProperty(prop.VISIBLE, enabled)
+    prevBtn.setProperty(prop.VISIBLE, enabled)
+    slotBtn.setProperty(prop.VISIBLE, enabled)
+    nextBtn.setProperty(prop.VISIBLE, enabled)
+    doneBtn.setProperty(prop.VISIBLE, enabled)
+    for (let i = 0; i < slotHitButtons.length; i++) {
+      // Keep hit zones disabled outside edit mode so normal swipes/gestures stay smooth
+      slotHitButtons[i].setProperty(prop.VISIBLE, enabled && i !== 0 && i !== 8)
+    }
+    if (enabled) {
+      refreshEditUi()
+    } else {
+      hud.updateAll()
+    }
   }
 
-  refreshEditUi()
+  // Start in clean normal watchface mode (edit overlay hidden)
+  highlightBox.setProperty(prop.VISIBLE, false)
+  barBg.setProperty(prop.VISIBLE, false)
+  barBorder.setProperty(prop.VISIBLE, false)
+  prevBtn.setProperty(prop.VISIBLE, false)
+  slotBtn.setProperty(prop.VISIBLE, false)
+  nextBtn.setProperty(prop.VISIBLE, false)
+  doneBtn.setProperty(prop.VISIBLE, false)
+  for (let i = 0; i < slotHitButtons.length; i++) {
+    slotHitButtons[i].setProperty(prop.VISIBLE, false)
+  }
+
+  // Keep triggerBtn referenced
+  if (!triggerBtn) hud.updateAll()
 }
 
 WatchFace({
   build() {
     const time = new Time()
-    const scene = getScene()
-    if (scene === SCENE_AOD) {
+    if (getScene() === SCENE_AOD) {
       buildAodFace(time)
-    } else if (scene === SCENE_SETTINGS) {
-      buildEditFace(time)
     } else {
-      const cfg = loadConfig()
-      buildHud(time, cfg, false)
+      buildInteractiveFace(time)
     }
   }
 })
