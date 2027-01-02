@@ -10,8 +10,8 @@ Custom watch faces for the **Amazfit Active 3 (Active 3 Premium)** built on **Ze
 
 A **Dungeon Crawler Carl**-inspired pixel-RPG HUD watch face (`466 × 466`) on pure AMOLED black:
 
-- **Pixel-Art Dungeon Chamber:** Curved purple stone archway, glowing wall torches casting warm firelight, chamfered glowing `CRAWLER` banner, and ornate dungeon footer divider.
-- **Live RPG Progression:** `LVL XX` scales dynamically every 1,000 steps (`LVL 01`–`LVL 99`), `FLOOR XX` tracks the current month, **HP** maps live Heart Rate to a 10-segment ruby bar, **MP** maps Battery % to a 10-segment cyan mana bar, **XP** tracks daily steps against your goal on a golden progress bar, plus bottom **Calories** and **Stand** counters.
+- **Pixel-Art Dungeon Chamber & Princess Donut:** Curved purple stone archway, glowing wall torches casting warm firelight, **Princess Donut** (tortoiseshell Persian with golden crown & pink sunglasses) perched above the chamfered `CRAWLER` banner, and ornate dungeon footer divider.
+- **On-Watch Field Customizer:** Double-tap **Princess Donut** or the **`CRAWLER` banner** to open the interactive Edit Mode directly on the watch (with haptic feedback and `localStorage` persistence). Swap or hide any of the 7 data slots (`TOP LEFT`, `TOP RIGHT`, `LEFT BAR`, `RIGHT BAR`, `WIDE BAR` including `XP` ↔ `WEATHER`, `BOT LEFT`, `BOT RIGHT`), toggle RPG labels (`HP`/`MP`/`XP`), toggle the top crest (`DONUT` / `DIAMOND` / `OFF`), or reset defaults.
 - **Hero Pixel Clock & Lean AOD:** Chunky `56 × 82 px` 24-hour retro pixel clock (`HH:MM`) + `DAY DD MON` date, with a low-pixel warm-amber AOD mode (`< 10%` lit pixels).
 
 Regenerate PNG assets after editing [faces/dungeon-crawler/scripts/generate-assets.js](faces/dungeon-crawler/scripts/generate-assets.js):
