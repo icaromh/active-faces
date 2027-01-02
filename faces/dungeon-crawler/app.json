@@ -16,7 +16,10 @@
     "data:user.hd.step",
     "data:user.hd.heart_rate",
     "data:user.hd.calorie",
-    "data:user.hd.stand"
+    "data:user.hd.distance",
+    "data:user.hd.stand",
+    "data:user.hd.stress",
+    "data:user.hd.blood_oxygen"
   ],
   "runtime": {
     "apiVersion": {
@@ -31,7 +34,7 @@
         "watchface": {
           "path": "watchface/index",
           "main": 1,
-          "editable": 0,
+          "editable": 1,
           "lockscreen": 1,
           "hightCost": 0
         }
