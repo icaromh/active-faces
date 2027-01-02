@@ -4,7 +4,23 @@ Custom watch faces for the **Amazfit Active 3 (Active 3 Premium)** built on **Ze
 
 ## Watch Faces
 
-### 1. Cartographer Pocket — *Cartógrafo de Bolso* (`faces/cartographer-pocket`)
+### 1. Dungeon Crawler (`faces/dungeon-crawler`)
+
+![Dungeon Crawler Preview](faces/dungeon-crawler/assets/active3/icon.png)
+
+A **Dungeon Crawler Carl**-inspired pixel-RPG HUD watch face (`466 × 466`) on pure AMOLED black:
+
+- **Pixel-Art Dungeon Chamber:** Curved purple stone archway, glowing wall torches casting warm firelight, chamfered glowing `CRAWLER` banner, and ornate dungeon footer divider.
+- **Live RPG Progression:** `LVL XX` scales dynamically every 1,000 steps (`LVL 01`–`LVL 99`), `FLOOR XX` tracks the current month, **HP** maps live Heart Rate to a 10-segment ruby bar, **MP** maps Battery % to a 10-segment cyan mana bar, **XP** tracks daily steps against your goal on a golden progress bar, plus bottom **Calories** and **Stand** counters.
+- **Hero Pixel Clock & Lean AOD:** Chunky `56 × 82 px` 24-hour retro pixel clock (`HH:MM`) + `DAY DD MON` date, with a low-pixel warm-amber AOD mode (`< 10%` lit pixels).
+
+Regenerate PNG assets after editing [faces/dungeon-crawler/scripts/generate-assets.js](faces/dungeon-crawler/scripts/generate-assets.js):
+
+```bash
+NODE_PATH="$(npm root -g)/@zeppos/zeus-cli/node_modules" node faces/dungeon-crawler/scripts/generate-assets.js
+```
+
+### 2. Cartographer Pocket — *Cartógrafo de Bolso* (`faces/cartographer-pocket`)
 
 ![Cartographer Pocket Preview](faces/cartographer-pocket/assets/active3/icon.png)
 
@@ -21,7 +37,7 @@ Regenerate PNG assets after editing [faces/cartographer-pocket/scripts/generate-
 NODE_PATH="$(npm root -g)/@zeppos/zeus-cli/node_modules" node faces/cartographer-pocket/scripts/generate-assets.js
 ```
 
-### 2. Casio Retro LCD (`faces/casio-retro`)
+### 3. Casio Retro LCD (`faces/casio-retro`)
 
 ![Casio Retro LCD Preview](faces/casio-retro/assets/active3/icon.png)
 
@@ -38,7 +54,7 @@ Regenerate PNG assets after editing [faces/casio-retro/scripts/generate-assets.j
 NODE_PATH="$(npm root -g)/@zeppos/zeus-cli/node_modules" node faces/casio-retro/scripts/generate-assets.js
 ```
 
-### 3. Starter Digital (`faces/starter-digital`)
+### 4. Starter Digital (`faces/starter-digital`)
 
 Minimal starter template configured for Amazfit Active 3 (`466 × 466`, API Level 4.2) to copy when starting a new watch face.
 
@@ -68,6 +84,7 @@ active-faces/
 │   └── watchface-development.md# Full Zepp OS watchface development & deployment guide
 ├── downloads/                  # Local simulator installers (gitignored)
 └── faces/
+    ├── dungeon-crawler/        # Dungeon Crawler Carl inspired pixel-RPG HUD watchface
     ├── cartographer-pocket/    # "Cartógrafo de Bolso" watchface (warm graphite, parchment, moss & gold)
     ├── casio-retro/            # Full-screen retro Casio LCD watchface (24h, AOD, custom badges)
     └── starter-digital/        # Minimal starter template for Active 3
